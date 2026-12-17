@@ -257,3 +257,119 @@ window.MODULES.push(
   ]
 }
 );
+
+/* ============================== MODULE 8 : IDE ============================== */
+window.MODULES.push({
+  id: "m8", num: 8, metier: "IDE", titre: "Infirmier", sous: "Soins techniques, prélèvements et prévention",
+  pitch: "Une journée d'infirmière à l'aile des Glycines. Pansements, prise de sang, prélèvement, aspiration, vaccination : les gestes techniques où l'IDE protège à la fois le résident et l'équipe.",
+  color: "ide",
+  retenir: [
+    "Les soins s'organisent du plus propre au plus septique : plaie propre d'abord, plaie infectée et résidents en précautions complémentaires en dernier.",
+    "Le chariot de soins reste dans le couloir : seul le matériel nécessaire au soin entre dans la chambre, et ce qui y est entré n'en ressort pas vers le stock.",
+    "Prévention des AES : collecteur à portée de main, élimination immédiate sans recapuchonner, matériel sécurisé activé, gants pour tout geste exposant au sang.",
+    "Le FFP2 est réservé aux gestes qui produisent des aérosols, comme l'aspiration bronchique ; la recherche de C. difficile se fait uniquement sur selles non moulées, et jamais pour contrôler la guérison."
+  ],
+  decisions: [
+    { id: "m8d1", titre: "La tournée des pansements", role: "IDE",
+      ctx: "Ce matin, quatre pansements à refaire : la cicatrice propre de Mme Martin (exérèse cutanée), l'escarre non infectée du talon de M. Garnier, l'ulcère de jambe surinfecté de Mme Roux, et le pansement de M. Caron, en précautions contact C. difficile.",
+      q: "Dans quel ordre faites-vous les pansements ?",
+      type: "order", wrongCat: "risque",
+      items: ["Cicatrice propre de Mme Martin", "Escarre non infectée de M. Garnier", "Ulcère surinfecté de Mme Roux", "Pansement de M. Caron (C. difficile)"],
+      accept: [[0, 1, 2, 3]],
+      fbOk: "Du plus propre au plus septique : la cicatrice propre d'abord, puis la plaie chronique non infectée, la plaie infectée, et le résident en précautions complémentaires en fin de tournée.",
+      fbKo: "L'ordre attendu va du plus propre au plus septique : Mme Martin, M. Garnier, Mme Roux, puis M. Caron. Commencer par une plaie infectée expose les plaies propres suivantes, même avec une hygiène des mains correcte.",
+      refs: ["proc", "ps2017"] },
+    { id: "m8d2", titre: "Le chariot de soins", role: "IDE",
+      ctx: "Vous préparez votre chariot pour la tournée des pansements et des injections.",
+      q: "Quelles pratiques sont correctes ? Cochez toutes les bonnes réponses.",
+      type: "multi", missCat: "risque",
+      items: [
+        { t: "Le chariot reste dans le couloir ; je n'entre dans la chambre qu'avec le matériel nécessaire au soin", need: true },
+        { t: "Friction avant de préparer le matériel et avant de toucher le chariot en sortant de chaque chambre", need: true },
+        { t: "Flacons multidoses datés à l'ouverture et réservés à un seul résident quand c'est possible", need: true },
+        { t: "Le matériel non utilisé entré dans une chambre en précautions complémentaires n'est pas remis dans le stock", need: true },
+        { t: "J'ouvre les sachets de compresses à l'avance pour gagner du temps pendant la tournée", need: false, cat: "risque", why: "Une compresse déballée à l'avance n'est plus stérile et se contamine au fil de la tournée. On ouvre au moment du soin." },
+        { t: "Je pose le chariot dans la chambre, au pied du lit, pour avoir tout sous la main", need: false, cat: "risque", why: "Le chariot qui entre dans les chambres transporte les micro-organismes d'un résident à l'autre. Il reste à l'extérieur." }
+      ],
+      fbOk: "Chariot hors de la chambre, matériel au juste besoin, friction aux bons moments, multidoses datés : ce sont les précautions standard appliquées au circuit du matériel de soins.",
+      refs: ["proc", "ps2017"] },
+    { id: "m8d3", titre: "La prise de sang", role: "IDE",
+      resident: { nom: "M. Dupont", age: 91, chambre: "G12", tag: "Bilan sanguin prescrit" },
+      ctx: "Vous réalisez le bilan sanguin de M. Dupont, un peu agité ce matin.",
+      q: "Quelles mesures de prévention des AES retenez-vous ? Cochez toutes les bonnes réponses.",
+      type: "multi", missCat: "risque",
+      items: [
+        { t: "Collecteur à aiguilles posé à portée de main, à côté du lit", need: true },
+        { t: "Aiguille éliminée immédiatement dans le collecteur, sans la recapuchonner ni la désadapter à la main", need: true },
+        { t: "Dispositif de sécurité de l'aiguille activé dès le retrait", need: true },
+        { t: "Gants pour le prélèvement", need: true },
+        { t: "Je remplis le collecteur jusqu'en haut avant de le fermer, pour ne pas le gaspiller", need: false, cat: "risque", why: "Un collecteur trop plein expose à une piqûre lors de l'introduction suivante. On respecte la limite de remplissage, puis on le ferme définitivement." },
+        { t: "Double paire de gants pour tous les prélèvements", need: false, cat: "exces", why: "Les précautions standard prévoient une paire de gants, changée entre deux résidents ou deux soins. La double paire n'est pas recommandée en routine." }
+      ],
+      fbOk: "Collecteur à portée de main, élimination immédiate sans recapuchonnage, sécurité activée, gants : c'est la prévention des AES des précautions standard. Si un AES survient malgré tout, le kit AES du poste de soins s'applique sans attendre.",
+      refs: ["ps2017", "aes", "proc"] },
+    { id: "m8d4", titre: "Le prélèvement de selles", role: "IDE",
+      resident: { nom: "M. Caron", age: 82, chambre: "G10", tag: "PCC C. difficile, traitement en cours" },
+      ctx: "M. Caron est traité pour une infection à C. difficile depuis cinq jours. Ses selles sont moulées depuis trois jours. Une collègue propose de refaire une recherche de toxine « pour être sûr de pouvoir lever ».",
+      q: "Que faites-vous ?",
+      type: "choice",
+      options: [
+        { t: "Je ne refais pas de recherche : elle n'est indiquée que sur des selles non moulées, et la guérison se juge sur la clinique. Je transmets au médecin l'évolution des selles pour décider de la levée selon les critères de la procédure.", cat: "ok", fb: "Le portage de spores et de toxine peut persister après la guérison : un test de contrôle n'a pas d'intérêt et entraîne des traitements ou un maintien des précautions injustifiés. La levée repose sur des critères cliniques, sur prescription." },
+        { t: "Je fais le prélèvement sur une selle moulée et je maintiens les précautions jusqu'au résultat négatif.", cat: "exces", fb: "Un test de contrôle est inutile et le laboratoire ne doit analyser que des selles non moulées. Attendre un résultat négatif prolonge les précautions sans raison et peut ne jamais aboutir." },
+        { t: "Je lève moi-même les précautions puisque les selles sont moulées.", cat: "ecart", fb: "La levée relève d'une prescription médicale, sur des critères cliniques définis par la procédure. L'IDE transmet l'évolution, le médecin décide." }
+      ],
+      refs: ["proc", "cdiff2006", "cdge2025"] },
+    { id: "m8d5", titre: "L'aspiration de Mme Petit", role: "IDE",
+      resident: { nom: "Mme Petit", age: 90, chambre: "G14", tag: "Grippe confirmée, PCG" },
+      ctx: "Mme Petit, en précautions gouttelettes pour une grippe, est encombrée. Le médecin a prescrit une aspiration bronchique.",
+      q: "Quel équipement portez-vous pour ce geste ?",
+      type: "choice",
+      options: [
+        { t: "Masque FFP2 ajusté avec test d'étanchéité, lunettes de protection, tablier ou surblouse selon le risque de projection, gants, et friction après le retrait de l'équipement.", cat: "ok", fb: "L'aspiration bronchique produit des aérosols : c'est l'une des situations où le FFP2 remplace le masque chirurgical, même en précautions gouttelettes. Les lunettes protègent des projections." },
+        { t: "Masque chirurgical, comme pour les autres soins en précautions gouttelettes.", cat: "risque", fb: "Le masque chirurgical ne protège pas suffisamment des aérosols produits par l'aspiration. Pour ce geste précis, le FFP2 est indiqué." },
+        { t: "FFP2, et je passe Mme Petit en précautions Air jusqu'à la fin de son traitement.", cat: "exces", fb: "Le FFP2 est lié au geste, pas au résident : la grippe reste en précautions gouttelettes. Les précautions Air sont réservées à la tuberculose, à la rougeole et à la varicelle." }
+      ],
+      refs: ["resp2013", "proc", "hiver2023"] },
+    { id: "m8d6", titre: "La campagne de vaccination", role: "IDE · IDEC",
+      ctx: "Octobre. L'IDEC vous confie l'organisation de la campagne de vaccination contre la grippe dans l'aile des Glycines.",
+      q: "Comment l'organisez-vous ?",
+      type: "choice",
+      options: [
+        { t: "Je recense les résidents à vacciner sur prescription, je recueille leur consentement ou celui de leur représentant, je trace chaque vaccination dans le dossier, et je relaie l'offre de vaccination auprès de tous les professionnels de l'aile.", cat: "ok", fb: "La vaccination des résidents et des professionnels est une mesure clé de prévention des épidémies d'infections respiratoires en EHPAD. La couverture vaccinale des soignants protège aussi les résidents, chez qui le vaccin est moins efficace." },
+        { t: "Je vaccine les résidents ; les professionnels sont jeunes et en bonne santé, la vaccination ne les concerne pas.", cat: "risque", fb: "Les professionnels peuvent transmettre la grippe avant même d'avoir des symptômes. Leur vaccination fait partie des mesures recommandées en EHPAD." },
+        { t: "Je vaccine tous les résidents le même jour sans recueillir de consentement, pour gagner du temps.", cat: "ecart", fb: "La vaccination repose sur une prescription et sur le consentement du résident ou de son représentant, tracés dans le dossier." }
+      ],
+      refs: ["ira2012", "hiver2023"] },
+    { id: "m8d7", titre: "Une consultation à l'hôpital", role: "IDE",
+      resident: { nom: "Mme Fontaine", age: 81, chambre: "G06", tag: "Porteuse connue d'EPC (OXA-48)" },
+      ctx: "Mme Fontaine part demain en consultation de cardiologie au centre hospitalier, en ambulance.",
+      q: "Que préparez-vous ?",
+      type: "choice",
+      options: [
+        { t: "J'indique son portage d'EPC dans le document de liaison et je préviens le service d'accueil ; c'est à l'hôpital de décider de son éventuel dépistage selon son propre protocole.", cat: "ok", fb: "Le HCSP demande d'informer l'établissement d'accueil du statut de porteur de BHRe (R21). Le dépistage n'est pas réalisé par l'EHPAD : il relève de l'établissement qui accueille le résident." },
+        { t: "Je ne mentionne pas l'EPC pour éviter qu'on refuse ou retarde sa consultation.", cat: "risque", fb: "Sans information, l'hôpital ne peut pas appliquer les mesures adaptées et le risque de transmission à d'autres patients augmente. Le statut de porteur ne justifie aucun refus de soin." },
+        { t: "Je réalise un écouvillonnage rectal la veille pour fournir un résultat récent.", cat: "exces", fb: "Le HCSP recommande de ne pas dépister les porteurs connus en EHPAD (R17, R52). Le statut connu suffit ; l'hôpital décidera selon son protocole." }
+      ],
+      refs: ["bhre2026", "proc"] },
+    { id: "m8d8", titre: "Le pansement de Mme Fontaine", role: "IDE", div: true,
+      resident: { nom: "Mme Fontaine", age: 81, chambre: "G06", tag: "Porteuse connue d'EPC (OXA-48)" },
+      ctx: "Mme Fontaine a une escarre sacrée non infectée. Vous refaites son pansement.",
+      q: "Comment organisez-vous ce soin ?",
+      type: "choice",
+      options: [
+        { t: "Précautions contact : affiche et chariot devant la porte, tablier, gants, matériel dédié qui reste dans la chambre, déchets en sac jaune, pansement en fin de tournée.",
+          cat: { loc: "ok", nat: "exces" },
+          fb: { loc: "C'est la conduite de la procédure v03, qui place les porteurs de BHRe en précautions contact.", nat: "Le HCSP (R52) recommande de ne pas mettre en place de précautions contact pour un porteur de BHRe en EHPAD. Placer son pansement en fin de tournée reste une bonne pratique, mais affiche, matériel dédié et sac jaune ne sont plus indiqués." } },
+        { t: "Précautions standard rigoureuses : friction, tablier, gants pour le soin, matériel désinfecté après usage, pansement placé en fin de tournée, sans affiche.",
+          cat: { loc: "ecart", nat: "ok" },
+          fb: { loc: "C'est la recommandation HCSP de juin 2026, plus récente que la procédure v03. Un projet de version 04 de la procédure est en cours de validation : suivez la procédure en vigueur et signalez la divergence à l'IDEC.", nat: "C'est la conduite HCSP 2026 (R52) : précautions standard appliquées sans relâche, l'EHPAD étant un lieu de vie. La place en fin de tournée limite le transport de la bactérie vers les autres plaies." } },
+        { t: "Pansement sans tablier, avec gants seulement : la plaie n'est pas infectée.",
+          cat: "risque",
+          fb: "Lors d'un pansement d'escarre sacrée, la tenue est exposée aux selles et aux exsudats. Le tablier fait partie des précautions standard pour ce soin, quel que soit le référentiel." },
+        { t: "Surblouse, masque, lunettes et double paire de gants.",
+          cat: "exces",
+          fb: "Aucun référentiel ne justifie cet équipement pour un portage digestif sans projection attendue." }
+      ],
+      refs: ["proc", "bhre2026", "idf2023"] }
+  ]
+});
