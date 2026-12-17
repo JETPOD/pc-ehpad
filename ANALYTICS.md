@@ -15,7 +15,15 @@ Plausible, sans cookie, chargé uniquement sur `jetpod.github.io/pc-ehpad/`. Auc
 9. PC EHPAD · Module 4 terminé
 10. PC EHPAD · Module 5 démarré
 11. PC EHPAD · Module 5 terminé
-12. PC EHPAD · Parcours terminé
+12. PC EHPAD · Parcours terminé (tronc commun, modules 1 à 5)
+
+## Objectifs ajoutés pour les modules métier (4)
+
+13. PC EHPAD · Module 6 démarré (ASD)
+14. PC EHPAD · Module 6 terminé (ASD)
+15. PC EHPAD · Module 7 démarré (ASH)
+16. PC EHPAD · Module 7 terminé (ASH)
+
 
 ## Attestation de fin de parcours
 

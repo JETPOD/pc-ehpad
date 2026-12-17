@@ -56,7 +56,7 @@ window.DIVERGENCE = {
   texte: [
     "La procédure Pôle MS v03 place les résidents porteurs de BMR ou de BHRe en précautions contact, lève les PCC BMR après 2 prélèvements négatifs à 1 semaine d'intervalle, ne lève jamais celles d'un porteur d'EPC et lève celles d'un contact EPC après 3 prélèvements négatifs.",
     "Le HCSP (juin 2026, R19 et R52) recommande de ne pas mettre en place de PCC en EHPAD pour les porteurs de BHRe et leurs contacts, de ne pas dépister les autres résidents ni les porteurs connus (sauf transfert en MCO), et de laisser l'accès aux espaces de vie avec hygiène des mains du résident. Les CPias d'Île-de-France et de Bretagne appliquent la même logique aux BMR : précautions standard strictes, l'EHPAD étant un lieu de vie.",
-    "Le jeu propose les deux référentiels. Le mode « Procédure Pôle MS » est réglé par défaut. Une mise à jour de la procédure sur ce point est à discuter en EOH."
+    "Le jeu propose les deux référentiels. Le mode « Procédure Pôle MS » est réglé par défaut. Un projet de version 04 de la procédure, aligné sur les recommandations nationales, est en cours de validation."
   ]
 };
 

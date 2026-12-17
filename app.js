@@ -7,6 +7,13 @@
   const CATCOL = { ok: "var(--ok)", risque: "var(--risque)", exces: "var(--exces)", ecart: "var(--ecart)" };
   const PRIO = ["risque", "ecart", "exces"];
   const TOTAL = M.reduce((n, m) => n + m.decisions.length, 0);
+  const CORE = M.filter((m) => !m.metier), METIER = M.filter((m) => m.metier);
+  const modCard = (m) => {
+    const d = doneCount(m);
+    return `<button class="mod" data-mod="${m.id}" style="--mc:${PCCOL[m.color]}">
+      <span class="num">${m.metier ? esc(m.metier) : m.num}</span><h3>${esc(m.titre)}</h3><p>${esc(m.sous)}</p>
+      <span class="meta"><span>${m.decisions.length} décisions</span>${d === m.decisions.length ? '<span class="done">Terminé</span>' : d ? `<span>${d}/${m.decisions.length}</span>` : ""}</span></button>`;
+  };
 
   const st = { ref: "loc", answers: {}, mod: null, idx: 0, pending: null, started: false };
 
@@ -73,7 +80,7 @@
             <button class="btn" id="start">${answered ? "Reprendre le parcours" : "Commencer le parcours"}</button>
             <button class="btn ghost" data-go="memo">Aide-mémoire</button>
           </div>
-          <div class="stats"><div><b>5</b><span>modules</span></div><div><b>${TOTAL}</b><span>décisions</span></div><div><b>7</b><span>types de précautions</span></div><div><b>40 min</b><span>environ</span></div></div>
+          <div class="stats"><div><b>${M.length}</b><span>modules</span></div><div><b>${TOTAL}</b><span>décisions</span></div><div><b>7</b><span>types de précautions</span></div><div><b>60 min</b><span>environ</span></div></div>
         </div>
         <div class="art">${hallSvg()}</div>
       </section>
@@ -86,13 +93,11 @@
         ${refSwitch()}
       </section>
 
-      <h2 class="sec">Les cinq modules</h2>
-      <div class="modules">${M.map((m) => {
-        const d = doneCount(m);
-        return `<button class="mod" data-mod="${m.id}" style="--mc:${PCCOL[m.color]}">
-          <span class="num">${m.num}</span><h3>${esc(m.titre)}</h3><p>${esc(m.sous)}</p>
-          <span class="meta"><span>${m.decisions.length} décisions</span>${d === m.decisions.length ? '<span class="done">Terminé</span>' : d ? `<span>${d}/${m.decisions.length}</span>` : ""}</span></button>`;
-      }).join("")}</div>
+      <h2 class="sec">Tronc commun</h2>
+      <div class="modules">${CORE.map(modCard).join("")}</div>
+      <h2 class="sec">Modules métier</h2>
+      <p class="muted small">Les gestes du quotidien, pour les aides-soignants et les agents de service. À jouer après le tronc commun ou en séance dédiée.</p>
+      <div class="modules">${METIER.map(modCard).join("")}</div>
       ${answered ? `<div class="row"><button class="btn ghost" data-go="report">Voir mon bilan (${answered}/${TOTAL})</button></div>` : ""}
 
       <h2 class="sec">Comment sont corrigées vos décisions</h2>
@@ -100,7 +105,7 @@
         <div class="legend">${Object.keys(C).map(chip).join("")}</div>
         <p class="small muted" style="margin-top:.8rem">Une mesure excessive n'est pas une erreur anodine : en EHPAD, lieu de vie, elle peut isoler un résident, l'éloigner de ses proches ou lui faire perdre son autonomie.</p></div>`;
     $("#start").addEventListener("click", () => {
-      const next = M.find((m) => doneCount(m) < m.decisions.length) || M[0];
+      const next = CORE.find((m) => doneCount(m) < m.decisions.length) || METIER.find((m) => doneCount(m) < m.decisions.length) || M[0];
       startModule(next.id);
     });
     main.querySelectorAll("[data-mod]").forEach((b) => b.addEventListener("click", () => startModule(b.dataset.mod)));
@@ -268,8 +273,9 @@
   function end(m) {
     track(`Module ${m.num} terminé`);
     const c = tally(m), n = m.decisions.length;
-    const next = M[M.indexOf(m) + 1];
-    const allDone = M.every((x) => doneCount(x) === x.decisions.length);
+    const grp = m.metier ? METIER : CORE;
+    const next = grp[grp.indexOf(m) + 1];
+    const allDone = CORE.every((x) => doneCount(x) === x.decisions.length);
     if (allDone && !st.finished) { st.finished = true; track("Parcours terminé"); }
     main.innerHTML = `<div style="--mc:${PCCOL[m.color]}">
       <p class="eyebrow">Module ${m.num} terminé</p>
@@ -345,7 +351,9 @@
       <h2>Questions de débriefing</h2>
       <ul><li>Quelle situation de votre unité ressemble le plus à un des dossiers ?</li><li>Où se trouve l'UMP chez nous, et qui la réapprovisionne ?</li><li>Qui prescrit la levée, et comment l'information arrive-t-elle à l'équipe de nuit et aux ASH du prestataire ?</li><li>Que dit-on à une famille qui découvre l'affiche ?</li></ul>
       <h2>Le module 5 en séance dédiée</h2>
-      <p>Le module « Cas groupés » se prête à une séance avec le médecin coordonnateur et la direction : tracer ensemble la courbe épidémique sur papier, puis comparer avec les décisions du jeu.</p></div>`;
+      <p>Le module « Cas groupés » se prête à une séance avec le médecin coordonnateur et la direction : tracer ensemble la courbe épidémique sur papier, puis comparer avec les décisions du jeu.</p>
+      <h2>Les modules métier ASD et ASH</h2>
+      <p>Chaque module métier compte 8 décisions et se joue en 15 à 20 minutes, idéalement en petit groupe d'une même fonction. Le module ASD porte sur les gestes de soin : repas, toilettes, poche à urine, constantes, repérage d'une diarrhée. Le module ASH porte sur le bionettoyage : ordre de la chambre et de la tournée, lavette, chariot, protocole Javel pour C. difficile. Gardez le chariot de ménage ou un kit de soins à portée pour montrer les gestes, et invitez le référent du prestataire de ménage s'il y en a un.</p></div>`;
   }
 
   /* ---------------- Sources ---------------- */
