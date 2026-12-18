@@ -70,7 +70,7 @@ function session() {
   return {a,main,media,window,events,nodes,dialogs,classes,play,answer,raw,available,open,submit};
 }
 const s=session(),{a}=s, {CORE,METIER,M,SCOPES}=a;
-check("39/24/63, modules et identifiants uniques", CORE.reduce((n,m)=>n+m.decisions.length,0)===39 && METIER.every(m=>m.decisions.length===8)&&M.length===8&&new Set(M.flatMap(m=>m.decisions.map(d=>d.id))).size===63);
+check("39/32/71, modules et identifiants uniques", CORE.reduce((n,m)=>n+m.decisions.length,0)===39 && METIER.every(m=>m.decisions.length===8)&&M.length===9&&new Set(M.flatMap(m=>m.decisions.map(d=>d.id))).size===71);
 check("Aucune attestation au départ", s.available().length===0);
 a.attest(SCOPES[0]);
 check("Garde interne interdit une attestation incomplète",s.dialogs.length===0);
@@ -87,19 +87,19 @@ s.window.fire("afterprint");
 check("afterprint supprime contenu nominatif et classe",!s.nodes.has("sga-print")&&!s.classes.has("sga-printing"));
 check("Tronc commun terminé une fois et intégral absent",s.events.filter(e=>e[0]==="PC EHPAD · Tronc commun terminé").length===1&&!s.events.some(e=>e[0]==="PC EHPAD · Parcours intégral terminé"));
 s.play(METIER);
-check("63 réponses : cinq attestations disponibles",s.available().join()==="core,m6,m7,m8,full");
+check("71 réponses : six attestations disponibles",s.available().join()==="core,m6,m7,m8,m9,full");
 dlg=s.open("full");s.submit(dlg);
-check("Document intégral 63 décisions, excellence",s.nodes.get("sga-print").innerHTML.includes("parcours intégral (63 décisions)")&&dlg.innerHTML.includes("excellence"));
+check("Document intégral 71 décisions, excellence",s.nodes.get("sga-print").innerHTML.includes("parcours intégral (71 décisions)")&&dlg.innerHTML.includes("excellence"));
 s.media.fire("change",{matches:false});
 check("Fin du média print : nettoyage",!s.nodes.has("sga-print")&&!s.classes.has("sga-printing"));
 check("Statistiques des deux fins distinctes",["Tronc commun terminé","Parcours intégral terminé"].every(n=>s.events.filter(e=>e[0]===`PC EHPAD · ${n}`).length===1));
 check("Deux demandes d'attestation, sans propriétés",s.events.filter(e=>e[0]==="Attestation · Excellence").length===2&&s.events.every(e=>e.length===1));
 a.end(METIER[0]);s.main.querySelector("#rs").fire("click");
-check("Rejeu ASD invalide ASD et intégral uniquement",s.available().join()==="core,m7,m8");
+check("Rejeu ASD invalide ASD et intégral uniquement",s.available().join()==="core,m7,m8,m9");
 s.play([METIER[0]]);
-check("Rejeu terminé : pas de double comptage",s.available().length===5&&s.events.filter(e=>e[0]==="PC EHPAD · Parcours intégral terminé").length===1&&s.events.filter(e=>e[0]==="PC EHPAD · Module 6 terminé").length===1);
+check("Rejeu terminé : pas de double comptage",s.available().length===6&&s.events.filter(e=>e[0]==="PC EHPAD · Parcours intégral terminé").length===1&&s.events.filter(e=>e[0]==="PC EHPAD · Module 6 terminé").length===1);
 
-for(let i=0;i<3;i++){
+for(let i=0;i<4;i++){
   const t=session(),m=t.a.METIER[i];
   for(const d of m.decisions.slice(0,-1))t.answer(m,d);
   check(`${m.metier} 7/8 : attestation interdite`,t.available().length===0);
@@ -116,9 +116,9 @@ for(let i=0;i<3;i++){
 const r=session(), riskM=r.a.METIER[0];
 const omit=riskM.decisions.find(d=>d.type==="multi" && d.items.filter(i=>i.need).length>1 && (d.missCat||"risque")==="risque");
 r.play(r.a.M,{[omit.id]:r.raw(omit).slice(1)});
-check("Omission critique réelle : 62/63 adaptées et 1 risque",r.a.tally().ok===62&&r.a.tally().risque===1);
+check("Omission critique réelle : 70/71 adaptées et 1 risque",r.a.tally().ok===70&&r.a.tally().risque===1);
 r.available();
-for(const [id,pal] of [["core","excellence"],["m6","Participation"],["m7","excellence"],["m8","excellence"],["full","Participation"]]){
+for(const [id,pal] of [["core","excellence"],["m6","Participation"],["m7","excellence"],["m8","excellence"],["m9","excellence"],["full","Participation"]]){
   const d=r.open(id);check(`${id} : palier ${pal} avec omission ASD`,d.innerHTML.includes(pal));d.close();
 }
 for(const [errors,expected] of [[1,"Réussite"],[2,"Participation"]]){

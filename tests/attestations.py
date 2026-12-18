@@ -121,7 +121,7 @@ with sync_playwright() as pw:
     fresh()
     mods=page.evaluate("MODULES")
     core=mods[:5]
-    check("39 + 3 × 8 = 63 décisions, identifiants uniques", sum(len(m["decisions"]) for m in core)==39 and [len(m["decisions"]) for m in mods[5:]]==[8]*3 and len({d["id"] for m in mods for d in m["decisions"]})==63)
+    check("39 + 4 × 8 = 71 décisions, identifiants uniques", sum(len(m["decisions"]) for m in core)==39 and [len(m["decisions"]) for m in mods[5:]]==[8]*4 and len({d["id"] for m in mods for d in m["decisions"]})==71)
     # Exact unrounded threshold boundaries.
     check("Seuils 80/95 % et veto critique", page.evaluate("""() => [[.799,0,'participation'],[.8,0,'reussite'],[.949,0,'reussite'],[.95,0,'excellence'],[1,1,'participation'],[38/39,1,'participation'],[62/63,1,'participation']].every(([r,c,k])=>SGAttestation.palier(r,c)===k)"""))
     for m in core: play_module(m)
@@ -132,9 +132,9 @@ with sync_playwright() as pw:
     check("Tronc commun compté, intégral non compté", events().count("PC EHPAD · Tronc commun terminé")==1 and "PC EHPAD · Parcours intégral terminé" not in events())
     for m in mods[5:]: play_module(m)
     report()
-    check("Intégral 63/63 : cinq attestations disponibles", scopes()==["core","m6","m7","m8","full"])
+    check("Intégral 71/71 : six attestations disponibles", scopes()==["core","m6","m7","m8","m9","full"])
     open_att("full","excellence")
-    print_att("parcours intégral (63 décisions)","Procédure Pôle MS v03","excellence",pdf=True)
+    print_att("parcours intégral (71 décisions)","Procédure Pôle MS v03","excellence",pdf=True)
     check("Deux événements de fin distincts, sans doublon", events().count("PC EHPAD · Tronc commun terminé")==events().count("PC EHPAD · Parcours intégral terminé")==1)
     check("Deux demandes d'impression anonymes", events().count("Attestation · Excellence")==2 and all(len(x)==1 for x in page.evaluate("clicks")))
     check("Aucun stockage navigateur", page.evaluate("localStorage.length===0 && sessionStorage.length===0 && document.cookie===''"))
@@ -144,7 +144,7 @@ with sync_playwright() as pw:
     for _ in range(8): page.locator("#next").click()
     page.locator("#rs").click()
     report()
-    check("Rejeu ASD invalide ASD et intégral seulement", scopes()==["core","m7","m8"])
+    check("Rejeu ASD invalide ASD et intégral seulement", scopes()==["core","m7","m8","m9"])
     # Independent job trajectories.
     for m in mods[5:]:
         fresh()
@@ -172,8 +172,8 @@ with sync_playwright() as pw:
     omission=[i for i,it in enumerate(risk_d["items"]) if it["need"]][1:]
     for m in mods: play_module(m,overrides={risk_d["id"]:omission})
     report()
-    check("Une omission critique détectée, 62/63 adaptées", "62 décisions justes sur 63" in page.locator("h1").inner_text())
-    for scope, expected in [("core","excellence"),("m6","Participation"),("m7","excellence"),("m8","excellence"),("full","Participation")]:
+    check("Une omission critique détectée, 70/71 adaptées", "70 décisions justes sur 71" in page.locator("h1").inner_text())
+    for scope, expected in [("core","excellence"),("m6","Participation"),("m7","excellence"),("m8","excellence"),("m9","excellence"),("full","Participation")]:
         open_att(scope,expected)
         cancel()
     # Change reference on a previously answered divergent question.

@@ -1,7 +1,7 @@
 /* Schéma fermé : aucun texte libre, score, réponse ou identifiant d'apprenant.
    Ce fichier doit précéder l'initialisation de Plausible. */
 (() => {
-  const allowed = /^(pageview|engagement|Attestation · (Participation|Réussite|Excellence)|PC EHPAD · (Jeu démarré|Tronc commun terminé|Parcours intégral terminé|Module [1-8] (démarré|terminé)))$/;
+  const allowed = /^(pageview|engagement|Attestation · (Participation|Réussite|Excellence)|PC EHPAD · (Jeu démarré|Tronc commun terminé|Parcours intégral terminé|Module [1-9] (démarré|terminé)))$/;
   const sent = new Set();
   window.pcAnalytics = {
     transformRequest(payload) {

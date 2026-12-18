@@ -373,3 +373,133 @@ window.MODULES.push({
       refs: ["proc", "bhre2026", "idf2023"] }
   ]
 });
+
+/* ---------------- Module 9 : médecin coordonnateur ---------------- */
+Object.assign(window.SOURCES, {
+  has2014atb: { court: "HAS, principes de prescription des antibiotiques 2014", titre: "HAS. Fiche mémo : principes généraux et conseils de prescription des antibiotiques en premier recours, 2014", url: "https://www.has-sante.fr/upload/docs/application/pdf/2014-02/fiche_memo_conseils_prescription_antibiotiques.pdf" },
+  iuehpad2013: { court: "CCLIN/ARLIN, antibiotiques et infection urinaire en EHPAD", titre: "CCLIN/ARLIN. Bon usage des antibiotiques en EHPAD : infection urinaire, fiche 2013", url: "https://www.cpias.fr/nosobase/recommandations/cclin_arlin/EHPAD/V2013/ATB_InfUrinaire_VDef.pdf" },
+  iuas2015: { court: "SF2H/SPILF, infections urinaires associées aux soins 2015", titre: "SF2H, SPILF, AFU. Recommandations de bonne pratique pour la prise en charge et la prévention des infections urinaires associées aux soins de l'adulte, 2015", url: "https://www.sf2h.net/k-stock/data/uploads/2015/05/recommandations_bonne-pratique-pour-la-prise-en-charge-et-la-prevention-des-infections-urinaires-associees-aux-soins-de-l-adulte-2015.pdf" },
+  omedit2026: { court: "OMéDIT ARA, antibiothérapie en EHPAD 2026", titre: "OMéDIT Auvergne-Rhône-Alpes. Antibiothérapie en EHPAD, brochure 2026", url: "https://www.omedit-auvergne-rhone-alpes.ars.sante.fr/system/files/2026-04/2026_AntibioEhpad_Brochure_1.pdf" },
+  grippeav2018: { court: "HCSP, antiviraux et grippe 2018", titre: "HCSP. Avis relatif à la prescription d'antiviraux en cas de grippe saisonnière, 16 mars 2018", url: "https://www.hcsp.fr/Explore.cgi/Telecharger?NomFichier=hcspa20180316_prescridantiviretgrippesaisonn.pdf" },
+  tb2013: { court: "HCSP, enquête autour d'un cas de tuberculose 2013", titre: "HCSP. Enquête autour d'un cas de tuberculose : recommandations pratiques, 25 octobre 2013", url: "https://www.hcsp.fr/Explore.cgi/Telecharger?NomFichier=hcspr20131025_enquetecastuberculoserecoprat.pdf" },
+  damri2026: { court: "CPias Occitanie, démarche DAMRI 2026", titre: "CPias Occitanie. Document d'aide à la mise en place de la démarche d'analyse et de maîtrise du risque infectieux (DAMRI), mise à jour 2026", url: "https://cpias-occitanie.fr/wp-content/uploads/2026/08/DAMRI-Document-daide-a-la-mise-en-place-de-la-demarche-dAnalyse-et-de-Maitrise-du-Risque-Infectieux-1-2.pdf" },
+  hcsp2023ira: { court: "HCSP, infections respiratoires virales 2023", titre: "HCSP. Avis relatif à la prévention des infections respiratoires virales, 2023", url: "https://hal.science/hal-04234782v1/document" },
+  damrioutil: { court: "Outil DAMRI en ligne", titre: "CHU de Besançon, réseau des CPias. Outil d'auto-évaluation DAMRI", url: "https://damri.chu-besancon.fr/" }
+});
+
+window.MODULES.push({
+  id: "m9", num: 9, metier: "MEDEC", titre: "Médecin coordonnateur", sous: "Antibiotiques, alertes et pilotage du risque infectieux",
+  pitch: "Une semaine de médecin coordonnateur à l'aile des Glycines. Un ECBU inattendu, une antibiothérapie à réévaluer, une grippe, une tuberculose, une admission de porteur de BHRe et le plan DAMRI : les décisions qui fixent le cadre pour toute l'équipe.",
+  color: "medec",
+  retenir: [
+    "Une bactérie dans les urines n'est pas une infection : pas d'antibiotique ni d'ECBU de contrôle pour une bactériurie asymptomatique, y compris à BMR et sur sonde.",
+    "Toute antibiothérapie se réévalue entre 48 et 72 heures, pour la durée la plus courte possible ; les antibiotiques les plus sélectionnants favorisent C. difficile et les BMR.",
+    "Grippe : traitement antiviral des cas et prophylaxie des résidents contacts dans les 48 heures, sans attendre la confirmation ni tenir compte du statut vaccinal. Tuberculose : signalement sans délai à l'ARS, enquête pilotée par le CLAT.",
+    "Le portage d'une BMR ou d'une BHRe ne justifie aucun refus d'admission. Le médecin coordonnateur porte la démarche DAMRI avec la direction, l'IDEC et l'EMH : peu de priorités par an, suivies par des indicateurs."
+  ],
+  decisions: [
+    { id: "m9d1", titre: "L'ECBU de M. Henry", role: "Médecin coordonnateur",
+      resident: { nom: "M. Henry", age: 83, chambre: "G11", tag: "Porteur connu d'E. coli BLSE" },
+      ctx: "Une IDE de nuit a trouvé les urines de M. Henry « troubles et malodorantes » et a fait une bandelette, positive, puis un ECBU : E. coli BLSE à 10⁵ UFC/ml. M. Henry n'a ni fièvre, ni brûlure, ni douleur, ni changement de comportement.",
+      q: "Que décidez-vous ?",
+      type: "choice",
+      options: [
+        { t: "Pas d'antibiotique ni d'ECBU de contrôle. Je note « bactériurie asymptomatique » dans le dossier et je rappelle à l'équipe qu'odeur et aspect des urines ne justifient ni bandelette ni ECBU ; on surveille les signes cliniques.", cat: "ok", fb: "Une bactériurie asymptomatique n'est pas une indication d'antibiothérapie, y compris pour une BMR. Chez la personne âgée, une infection se repère sur des signes cliniques, même atypiques (confusion, chute, fièvre), et non sur l'aspect des urines." },
+        { t: "Je prescris un antibiotique adapté à l'antibiogramme pendant 7 jours pour éliminer la BLSE.", cat: "risque", fb: "Traiter une colonisation n'éradique pas durablement la BLSE, expose aux effets indésirables, sélectionne des résistances et favorise C. difficile. La HAS rappelle qu'il n'y a pas lieu de traiter une bactériurie asymptomatique." },
+        { t: "Pas de traitement, mais un ECBU de contrôle chaque semaine jusqu'à négativation.", cat: "exces", fb: "Un ECBU de contrôle n'est indiqué qu'en cas d'évolution défavorable d'une infection traitée ou de certaines infections compliquées. Chez un porteur, il ne fera que retrouver la colonisation et poussera à traiter." }
+      ],
+      refs: ["has2014atb", "iuehpad2013", "iuas2015"] },
+    { id: "m9d2", titre: "La réévaluation de Mme Martin", role: "Médecin coordonnateur",
+      resident: { nom: "Mme Martin", age: 86, chambre: "G08", tag: "Pneumonie traitée depuis 72 heures" },
+      ctx: "Son médecin traitant a débuté il y a trois jours une antibiothérapie probabiliste pour pneumonie, sans date de fin. Mme Martin est apyrétique, mange à nouveau, sa saturation est normale. Il vous demande votre avis par messagerie.",
+      q: "Que lui proposez-vous ?",
+      type: "choice",
+      options: [
+        { t: "Réévaluer maintenant : confirmer le diagnostic, simplifier si possible le traitement, et fixer une durée courte conforme aux recommandations, inscrite dans la prescription.", cat: "ok", fb: "La HAS demande d'évaluer l'efficacité entre 48 et 72 heures et de retenir la durée la plus courte possible pour limiter la sélection de souches résistantes. Une date de fin écrite évite les traitements prolongés par défaut." },
+        { t: "Poursuivre 14 jours par précaution, vu son âge.", cat: "exces", fb: "L'âge seul ne justifie pas un traitement long. Chaque jour inutile augmente le risque de C. difficile, de BMR et d'effets indésirables." },
+        { t: "Laisser le traitement jusqu'à la fin de la boîte, sans autre réévaluation.", cat: "ecart", fb: "La durée ne doit pas dépendre du conditionnement. Sans réévaluation tracée, on s'écarte du bon usage des antibiotiques attendu en EHPAD." }
+      ],
+      refs: ["has2014atb", "omedit2026"] },
+    { id: "m9d3", titre: "Deux grippes aux Glycines", role: "Médecin coordonnateur",
+      resident: { nom: "Mme Petit", age: 90, chambre: "G14", tag: "Grippe A confirmée" },
+      ctx: "Mme Petit a une grippe A confirmée par test rapide depuis ce matin. Hier soir, Mme Bernard (G05), qui partage sa table, a commencé à tousser avec 38,5 °C, sans test encore. Quatre autres résidents ont déjeuné à la même table hier. Tous sont vaccinés.",
+      q: "Quelle prescription d'antiviraux retenez-vous ?",
+      type: "choice",
+      options: [
+        { t: "Oseltamivir curatif pour Mme Petit et Mme Bernard sans attendre son test, et prophylaxie post-exposition pour les quatre résidents contacts, exposés depuis moins de 48 heures, malgré leur vaccination. Doses adaptées à la fonction rénale.", cat: "ok", fb: "Le HCSP recommande le traitement des cas, y compris probables, et la prophylaxie des résidents contacts en collectivité de personnes âgées dans les 48 heures suivant le contact, quel que soit leur statut vaccinal. L'élargissement à toute l'unité se discute en cas de cas groupés." },
+        { t: "Aucun antiviral pour les contacts : ils sont vaccinés.", cat: "risque", fb: "La protection vaccinale est incomplète chez les plus âgés. Le HCSP recommande la prophylaxie des contacts quel que soit leur statut vaccinal." },
+        { t: "Oseltamivir pour tous les résidents de l'EHPAD et pour l'ensemble du personnel, dès aujourd'hui.", cat: "exces", fb: "À ce stade, il s'agit de contacts identifiés et non d'une épidémie étendue. La prophylaxie cible les contacts à risque ; le personnel sans facteur de risque n'en relève pas, il applique les précautions gouttelettes et se fait vacciner." }
+      ],
+      refs: ["grippeav2018", "ira2012", "hiver2023"] },
+    { id: "m9d4", titre: "La toux de M. Moreau", role: "Médecin coordonnateur",
+      resident: { nom: "M. Moreau", age: 78, chambre: "G13", tag: "Tuberculose pulmonaire, examen direct positif" },
+      ctx: "M. Moreau, hospitalisé pour altération de l'état général, revient avec un diagnostic de tuberculose pulmonaire bacillifère, traitement débuté. Il a vécu trois semaines à l'aile des Glycines en toussant, avant son hospitalisation.",
+      q: "Quelles actions engagez-vous ? Cochez toutes les bonnes réponses.",
+      type: "multi", missCat: "risque",
+      items: [
+        { t: "Je m'assure que la déclaration obligatoire est faite et que l'ARS et le CLAT sont informés sans délai", need: true },
+        { t: "Je prépare avec l'IDEC la liste des contacts (résidents, personnel, visiteurs réguliers) et la durée d'exposition pour le CLAT", need: true },
+        { t: "J'informe la médecine du travail, qui organise le suivi du personnel avec le CLAT", need: true },
+        { t: "Je prescris les précautions air (FFP2 pour le personnel, porte fermée) à son retour, tant que le service hospitalier ne les a pas levées", need: true },
+        { t: "Je fais réaliser dès demain un test IGRA à tous les résidents et à tout le personnel", need: false, cat: "exces", why: "C'est le CLAT qui définit les contacts à dépister et le calendrier : un test trop précoce peut être faussement négatif et un dépistage de tous n'a pas d'intérêt." },
+        { t: "Je prescris une antibioprophylaxie antituberculeuse à tous les résidents de l'aile", need: false, cat: "exces", why: "Le traitement d'une infection tuberculeuse latente se décide au cas par cas après le dépistage, dans le cadre de l'enquête du CLAT." }
+      ],
+      fbOk: "La tuberculose est une maladie à déclaration obligatoire : le HCSP demande un signalement rapide à l'ARS et au CLAT, qui pilote l'enquête autour du cas. L'EHPAD fournit la liste des contacts et la médecine du travail suit les professionnels.",
+      refs: ["tb2013", "proc", "resp2013"] },
+    { id: "m9d5", titre: "La demande d'admission de M. Perrin", role: "Médecin coordonnateur", div: true,
+      resident: { nom: "M. Perrin", age: 84, chambre: "G16", tag: "Porteur d'ERG, sortant de court séjour" },
+      ctx: "Le centre hospitalier demande l'admission de M. Perrin, porteur d'entérocoque résistant aux glycopeptides (ERG), autonome, continent. La direction vous demande votre avis.",
+      q: "Quel avis rendez-vous ?",
+      type: "choice",
+      options: [
+        { t: "Admission acceptée, en chambre individuelle, avec précautions contact prescrites et information de l'équipe.",
+          cat: { loc: "ok", nat: "exces" },
+          fb: { loc: "C'est la conduite de la procédure v03, qui place les porteurs de BHRe en précautions contact.", nat: "Le HCSP 2026 recommande d'admettre les porteurs de BHRe en EHPAD sans condition (R47) et sans précautions contact (R52), avec des précautions standard rigoureuses. Les précautions contact ne sont plus indiquées." } },
+        { t: "Admission acceptée sans condition, en précautions standard rigoureuses, avec information de l'équipe et du médecin traitant.",
+          cat: { loc: "ecart", nat: "ok" },
+          fb: { loc: "C'est la recommandation HCSP de juin 2026, plus récente que la procédure v03. Le projet de version 04 est en cours de validation : suivez la procédure en vigueur et signalez la divergence.", nat: "C'est la conduite HCSP 2026 (R47, R52) : le portage ne conditionne pas l'admission, et l'EHPAD est un lieu de vie où les précautions standard suffisent." } },
+        { t: "Admission subordonnée à trois dépistages rectaux négatifs.",
+          cat: "exces",
+          fb: "Aucun référentiel ne conditionne l'admission à la négativation : le portage digestif peut durer des mois, ce qui revient à bloquer la sortie du patient." },
+        { t: "Refus d'admission, pour protéger les autres résidents.",
+          cat: "ecart",
+          fb: "Le portage d'une BMR ou d'une BHRe ne justifie pas un refus d'admission. Ce refus prolonge l'hospitalisation, entraîne une perte de chance et ne protège pas mieux les résidents que l'hygiène des mains." }
+      ],
+      refs: ["bhre2026", "proc"] },
+    { id: "m9d6", titre: "Le plan DAMRI", role: "Médecin coordonnateur",
+      ctx: "La directrice souhaite relancer la démarche d'analyse et de maîtrise du risque infectieux (DAMRI), qui n'a pas été actualisée depuis trois ans.",
+      q: "Comment organisez-vous la démarche ?",
+      type: "choice",
+      options: [
+        { t: "Un comité de suivi avec la direction, l'IDEC et l'équipe mobile d'hygiène ; auto-évaluation avec l'outil DAMRI ; deux ou trois actions prioritaires par an, suivies par des indicateurs comme la consommation de produit hydro-alcoolique par résident et par jour.", cat: "ok", fb: "C'est la démarche proposée par le réseau des CPias : un pilotage pluriprofessionnel, une auto-évaluation, puis un plan d'actions resserré et évalué. Le médecin coordonnateur fait partie du comité de suivi." },
+        { t: "Je remplis seul le questionnaire d'auto-évaluation et je transmets le score à l'ARS.", cat: "ecart", fb: "L'auto-évaluation n'est qu'une étape : sans comité, plan d'actions et suivi, la démarche ne change rien sur le terrain." },
+        { t: "Un plan de trente actions couvrant tous les chapitres, à réaliser dans l'année.", cat: "ecart", fb: "Un plan trop large s'essouffle vite. Le guide recommande de prioriser un petit nombre d'actions réalistes et de les mener jusqu'à l'évaluation." }
+      ],
+      refs: ["damri2026", "damrioutil"] },
+    { id: "m9d7", titre: "La nouvelle infection de M. Caron", role: "Médecin coordonnateur",
+      resident: { nom: "M. Caron", age: 82, chambre: "G10", tag: "Antécédent récent de C. difficile" },
+      ctx: "M. Caron, guéri de son infection à C. difficile il y a un mois, présente une infection cutanée qui nécessite un antibiotique. Son médecin traitant vous demande conseil.",
+      q: "Quelle recommandation lui faites-vous ?",
+      type: "choice",
+      options: [
+        { t: "Choisir l'antibiotique le moins sélectionnant possible, en évitant si possible clindamycine, fluoroquinolones, céphalosporines et amoxicilline-acide clavulanique ; durée courte ; alerter l'équipe sur toute nouvelle diarrhée.", cat: "ok", fb: "Ces familles sont les plus associées au C. difficile. Les recommandations demandent de réduire leur prescription et, en cas de diarrhée sous antibiotique, d'arrêter ou de substituer l'antibiotique en cause par un antibiotique moins sélectionnant." },
+        { t: "Le placer en précautions contact C. difficile pendant toute la durée de l'antibiotique, même sans diarrhée.", cat: "exces", fb: "Les précautions contact C. difficile s'appliquent à un épisode de diarrhée et sont maintenues jusqu'à sa fin. Sans diarrhée, elles n'ont pas d'indication ; la vigilance de l'équipe et le choix de l'antibiotique suffisent." },
+        { t: "Reprendre la clindamycine, qui avait bien marché lors d'une infection cutanée l'an dernier.", cat: "risque", fb: "La clindamycine fait partie des antibiotiques les plus à risque de C. difficile. Après un premier épisode, la récidive est fréquente : le choix de l'antibiotique est déterminant." }
+      ],
+      refs: ["cdiff2006", "cdge2025", "has2014atb"] },
+    { id: "m9d8", titre: "La politique vaccinale de l'automne", role: "Médecin coordonnateur",
+      ctx: "Vous préparez avec l'IDEC la campagne vaccinale de l'automne pour les résidents et le personnel.",
+      q: "Que mettez-vous en place ? Cochez toutes les bonnes réponses.",
+      type: "multi", missCat: "ecart",
+      items: [
+        { t: "Proposition de la vaccination antigrippale à tous les résidents et à tout le personnel, avec recueil du consentement", need: true },
+        { t: "Rappel COVID-19 proposé aux résidents à l'automne, et au printemps selon les recommandations en vigueur", need: true },
+        { t: "Vérification et mise à jour du statut vaccinal contre le pneumocoque de chaque résident", need: true },
+        { t: "Suivi du taux de couverture vaccinale des résidents et du personnel, restitué aux équipes", need: true },
+        { t: "Report de la campagne de grippe à l'apparition des premiers cas dans l'EHPAD", need: false, cat: "risque", why: "La protection vaccinale demande environ deux semaines : il faut vacciner avant la circulation du virus." },
+        { t: "Suspension des précautions gouttelettes chez un résident grippé dès lors qu'il était vacciné", need: false, cat: "risque", why: "La vaccination ne dispense pas des précautions gouttelettes chez un résident malade." }
+      ],
+      fbOk: "La vaccination des résidents et des professionnels est un levier majeur de prévention des infections respiratoires en EHPAD. Le HCSP recommande la vaccination COVID-19 des résidents deux fois par an, et la couverture vaccinale fait partie des indicateurs à suivre.",
+      refs: ["hiver2023", "hcsp2023ira", "ira2012"] }
+  ]
+});

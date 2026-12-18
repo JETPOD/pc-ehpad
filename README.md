@@ -2,7 +2,7 @@
 
 Serious game de formation aux précautions standard et complémentaires en EHPAD : mise en place, organisation, levée et cas groupés.
 
-- 8 modules (5 en tronc commun, 3 modules métier ASD, ASH et IDE), 63 décisions, 7 types de précautions (PS, contact, C. difficile, gale, gouttelettes, air, protecteur).
+- 9 modules (5 en tronc commun, 4 modules métier ASD, ASH, IDE et médecin coordonnateur), 71 décisions, 7 types de précautions (PS, contact, C. difficile, gale, gouttelettes, air, protecteur).
 - Correction en quatre catégories : décision juste, risque de transmission, mesure excessive, écart d'organisation.
 - Base : procédure « Précautions standard et complémentaires », Groupe AHNAC, Pôle médico-social, v03, mars 2026, complétée par SF2H, HCSP, CPias et INRS (voir l'onglet Sources).
 - BMR et BHRe : la procédure v03 et le rapport HCSP du 16 juin 2026 divergent. Le jeu propose les deux référentiels (procédure locale par défaut).

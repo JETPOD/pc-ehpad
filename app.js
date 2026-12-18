@@ -3,7 +3,7 @@
   const $ = (s, el = document) => el.querySelector(s);
   const main = $("#main");
   const M = window.MODULES, S = window.SOURCES, C = window.CATS;
-  const PCCOL = { ps: "var(--c-ps)", pcc: "var(--c-pcc)", cd: "var(--c-cd)", gale: "var(--c-gale)", pcg: "var(--c-pcg)", pca: "var(--c-pca)", pcp: "var(--c-pcp)", ide: "var(--c-ide)" };
+  const PCCOL = { ps: "var(--c-ps)", pcc: "var(--c-pcc)", cd: "var(--c-cd)", gale: "var(--c-gale)", pcg: "var(--c-pcg)", pca: "var(--c-pca)", pcp: "var(--c-pcp)", ide: "var(--c-ide)", medec: "var(--c-medec)" };
   const CATCOL = { ok: "var(--ok)", risque: "var(--risque)", exces: "var(--exces)", ecart: "var(--ecart)" };
   const PRIO = ["risque", "ecart", "exces"];
   const TOTAL = M.reduce((n, m) => n + m.decisions.length, 0);
@@ -107,7 +107,7 @@
             <button class="btn" id="start">${answered ? "Reprendre le parcours" : "Commencer le parcours"}</button>
             <button class="btn ghost" data-go="memo">Aide-mémoire</button>
           </div>
-          <div class="stats"><div><b>${M.length}</b><span>modules</span></div><div><b>${TOTAL}</b><span>décisions</span></div><div><b>7</b><span>types de précautions</span></div><div><b>75 min</b><span>environ</span></div></div>
+          <div class="stats"><div><b>${M.length}</b><span>modules</span></div><div><b>${TOTAL}</b><span>décisions</span></div><div><b>7</b><span>types de précautions</span></div><div><b>90 min</b><span>environ</span></div></div>
         </div>
         <div class="art">${hallSvg()}</div>
       </section>
@@ -123,7 +123,7 @@
       <h2 class="sec">Tronc commun</h2>
       <div class="modules">${CORE.map(modCard).join("")}</div>
       <h2 class="sec">Modules métier</h2>
-      <p class="muted small">Les gestes du quotidien, pour les aides-soignants, les agents de service et les infirmiers. À jouer après le tronc commun ou en séance dédiée.</p>
+      <p class="muted small">Les gestes du quotidien, pour les aides-soignants, les agents de service, les infirmiers et le médecin coordonnateur. À jouer après le tronc commun ou en séance dédiée.</p>
       <div class="modules">${METIER.map(modCard).join("")}</div>
       ${answered ? `<div class="row"><button class="btn ghost" data-go="report">Voir mon bilan (${answered}/${TOTAL})</button></div>` : ""}
 
@@ -388,8 +388,8 @@
       <ul><li>Quelle situation de votre unité ressemble le plus à un des dossiers ?</li><li>Où se trouve l'UMP chez nous, et qui la réapprovisionne ?</li><li>Qui prescrit la levée, et comment l'information arrive-t-elle à l'équipe de nuit et aux ASH du prestataire ?</li><li>Que dit-on à une famille qui découvre l'affiche ?</li></ul>
       <h2>Le module 5 en séance dédiée</h2>
       <p>Le module « Cas groupés » se prête à une séance avec le médecin coordonnateur et la direction : tracer ensemble la courbe épidémique sur papier, puis comparer avec les décisions du jeu.</p>
-      <h2>Les modules métier ASD, ASH et IDE</h2>
-      <p>Chaque module métier compte 8 décisions et se joue en 15 à 20 minutes, idéalement en petit groupe d'une même fonction. Le module ASD porte sur les gestes de soin : repas, toilettes, poche à urine, constantes, repérage d'une diarrhée. Le module ASH porte sur le bionettoyage : ordre de la chambre et de la tournée, lavette, chariot, protocole Javel pour C. difficile. Le module IDE porte sur les soins techniques : ordre des pansements, chariot de soins, prévention des AES, prélèvement de selles, aspiration, vaccination et information de l'hôpital. Gardez le chariot de ménage ou un kit de soins à portée pour montrer les gestes, et invitez le référent du prestataire de ménage s'il y en a un.</p></div>`;
+      <h2>Les modules métier ASD, ASH, IDE et médecin coordonnateur</h2>
+      <p>Chaque module métier compte 8 décisions et se joue en 15 à 20 minutes, idéalement en petit groupe d'une même fonction. Le module ASD porte sur les gestes de soin : repas, toilettes, poche à urine, constantes, repérage d'une diarrhée. Le module ASH porte sur le bionettoyage : ordre de la chambre et de la tournée, lavette, chariot, protocole Javel pour C. difficile. Le module IDE porte sur les soins techniques : ordre des pansements, chariot de soins, prévention des AES, prélèvement de selles, aspiration, vaccination et information de l'hôpital. Le module médecin coordonnateur porte sur le cadre médical : bactériurie asymptomatique, réévaluation des antibiotiques, antiviraux grippaux, tuberculose, admission d'un porteur de BHRe, démarche DAMRI et politique vaccinale ; il se prête à une séance avec l'IDEC et les médecins traitants. Gardez le chariot de ménage ou un kit de soins à portée pour montrer les gestes, et invitez le référent du prestataire de ménage s'il y en a un.</p></div>`;
   }
 
   /* ---------------- Sources ---------------- */
