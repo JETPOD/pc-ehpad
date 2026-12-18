@@ -385,7 +385,7 @@
       <li><b>10 minutes, module 4.</b> Lire la chronologie à voix haute ; faire justifier le critère de levée.</li>
       <li><b>10 minutes, débriefing.</b> Revenir sur les mesures excessives : qu'ont-elles coûté au résident ? Puis sur la divergence BMR/BHRe : basculer le référentiel et comparer.</li></ol>
       <h2>Questions de débriefing</h2>
-      <ul><li>Quelle situation de votre unité ressemble le plus à un des dossiers ?</li><li>Où se trouve l'UMP chez nous, et qui la réapprovisionne ?</li><li>Qui prescrit la levée, et comment l'information arrive-t-elle à l'équipe de nuit et aux ASH du prestataire ?</li><li>Que dit-on à une famille qui découvre l'affiche ?</li></ul>
+      <ul><li>Quelle situation de votre unité ressemble le plus à un des dossiers ?</li><li>Où se trouve l'unité mobile de protection (UMP) chez nous, et qui la réapprovisionne ?</li><li>Qui prescrit la levée, et comment l'information arrive-t-elle à l'équipe de nuit et aux ASH du prestataire ?</li><li>Que dit-on à une famille qui découvre l'affiche ?</li></ul>
       <h2>Le module 5 en séance dédiée</h2>
       <p>Le module « Cas groupés » se prête à une séance avec le médecin coordonnateur et la direction : tracer ensemble la courbe épidémique sur papier, puis comparer avec les décisions du jeu.</p>
       <h2>Les modules métier ASD, ASH, IDE et médecin coordonnateur</h2>

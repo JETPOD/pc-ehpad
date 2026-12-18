@@ -44,7 +44,7 @@ window.PC_TYPES = [
     mesures: ["Masque chirurgical dès l'entrée dans la chambre", "FFP2 pour les gestes à risque d'aérosolisation (aspiration, prélèvement nasopharyngé)", "Lunettes ou masque à visière si risque de projection", "Résident maintenu en chambre si possible, surtout pour les repas ; masque chirurgical s'il sort", "Visiteurs masqués, informés, visites limitées quand c'est possible", "Aérer la chambre le plus souvent possible"],
     levee: "Grippe : repère régional de 8 jours après le début des signes. IRA : disparition des signes. Selon le protocole en vigueur." },
   { key: "pca", nom: "Air", sigle: "PCA", pour: "Tuberculose pulmonaire suspectée ou confirmée, rougeole, varicelle (phase d'invasion et début de phase d'état).",
-    mesures: ["FFP2 posé et ajusté (fit-check) avant d'entrer, retiré après être sorti", "Chambre individuelle obligatoire, porte fermée", "Aérer plusieurs fois par jour", "Déplacements strictement limités, résident masqué chirurgical s'il sort", "Visites limitées au maximum, visiteurs en FFP2", "Masques jetés dans le sac DAOM sur l'UMP à l'extérieur de la chambre"],
+    mesures: ["FFP2 posé et ajusté (fit-check) avant d'entrer, retiré après être sorti", "Chambre individuelle obligatoire, porte fermée", "Aérer plusieurs fois par jour", "Déplacements strictement limités, résident masqué chirurgical s'il sort", "Visites limitées au maximum, visiteurs en FFP2", "Masques jetés dans le sac DAOM sur l'unité mobile de protection (UMP) à l'extérieur de la chambre"],
     levee: "Tuberculose : au moins 15 jours de traitement efficace et amélioration clinique, sur avis médical." },
   { key: "pcp", nom: "Protecteur", sigle: "PCP", pour: "Résident immunodéprimé (neutropénie profonde notamment).",
     mesures: ["Soins et bionettoyage en premier dans la tournée", "FHA avant d'entrer, masque chirurgical pour entrer", "Visiteurs masqués, ne s'assoient pas sur le lit, n'utilisent pas les WC", "Linge filmé ; masques retirés et jetés à l'extérieur de la chambre", "Résident en FFP2 s'il sort de sa chambre"],
@@ -241,9 +241,9 @@ window.MODULES = [
       q: "Quelle conduite retenez-vous ?",
       type: "choice",
       options: [
-        { t: "Précautions contact (affiche, UMP, tablier pour les soins directs, matériel dédié), et maintien des repas en salle avec hygiène des mains avant et après.",
+        { t: "Précautions contact (affiche, unité mobile de protection ou UMP, tablier pour les soins directs, matériel dédié), et maintien des repas en salle avec hygiène des mains avant et après.",
           cat: { loc: "ok", nat: "exces" },
-          fb: { loc: "C'est la conduite de la procédure Pôle MS : PCC pour une BMR, sans priver le résident de la vie collective. Les mesures géographiques (chambre individuelle) se discutent au cas par cas.", nat: "Le CPias Île-de-France et le CPias Bretagne ne recommandent pas de PCC pour les BMR en EHPAD : l'EHPAD est un lieu de vie, et des PS strictes suffisent. L'affiche et l'UMP sont ici des mesures excessives." } },
+          fb: { loc: "C'est la conduite de la procédure Pôle MS : PCC pour une BMR, sans priver le résident de la vie collective. Les mesures géographiques (chambre individuelle) se discutent au cas par cas.", nat: "Le CPias Île-de-France et le CPias Bretagne ne recommandent pas de PCC pour les BMR en EHPAD : l'EHPAD est un lieu de vie, et des PS strictes suffisent. L'affiche et l'unité mobile de protection (UMP) sont ici des mesures excessives." } },
         { t: "Précautions standard strictes : hygiène des mains, protection de la tenue, gestion rigoureuse des excreta, matériel dédié ou désinfecté, information transmise en cas d'hospitalisation ; repas en salle avec hygiène des mains.",
           cat: { loc: "ecart", nat: "ok" },
           fb: { loc: "Cette conduite correspond aux recommandations régionales récentes, mais la procédure Pôle MS v03 prévoit des PCC pour les BMR. Tant que la procédure n'est pas mise à jour, l'appliquer seule constitue un écart.", nat: "C'est la conduite recommandée par les CPias en EHPAD : pas de PCC, mais des PS strictes, surtout pour les excreta, avec transmission de l'information aux soignants et en cas d'hospitalisation." } },
@@ -279,7 +279,7 @@ window.MODULES = [
       type: "multi", missCat: "ecart",
       items: [
         { t: "Informer le médecin coordonnateur ou l'IDEC, qui évalue la conduite à tenir avec l'équipe", need: true },
-        { t: "Afficher le type de précautions sur la porte et installer l'UMP", need: true },
+        { t: "Afficher le type de précautions sur la porte et installer l'unité mobile de protection (UMP)", need: true },
         { t: "Informer M. Caron et tracer cette information dans TITAN", need: true },
         { t: "Informer la famille et les visiteurs", need: true },
         { t: "Écrire « C. difficile » sur l'affiche pour que chacun comprenne", need: false, cat: "ecart", why: "L'affiche signale le type de précautions, pas le diagnostic. Le diagnostic relève du secret médical." },
@@ -289,7 +289,7 @@ window.MODULES = [
       refs: ["proc"] },
     { id: "m3d2", titre: "Le chariot devant la porte", role: "AS · ASH",
       ctx: "Vous équipez l'unité mobile de protection (échelle ou adaptable) devant la chambre de M. Caron.",
-      q: "Que doit contenir l'UMP ? Cochez toutes les bonnes réponses.",
+      q: "Que doit contenir l'unité mobile de protection (UMP) ? Cochez toutes les bonnes réponses.",
       type: "multi", missCat: "risque",
       items: [
         { t: "Produit hydro-alcoolique", need: true },
@@ -376,7 +376,7 @@ window.MODULES = [
   id: "m4", num: 4, titre: "La levée", sous: "Lever au bon moment, sur prescription",
   pitch: "Une semaine plus tard. Plusieurs dossiers arrivent à échéance. Lever trop tôt expose les autres résidents ; lever trop tard prive le résident de sa vie collective. Lisez la chronologie.",
   color: "pcg",
-  retenir: ["La levée relève d'une prescription médicale, comme la mise en place.", "C. difficile et GEA : 48 h après les dernières diarrhées. Gale : 48 h après le début du traitement du résident, des contacts et de l'environnement.", "Tuberculose : au moins 15 jours de traitement efficace et amélioration clinique.", "À la levée : bionettoyage de fin de précaution, retrait de l'affiche et de l'UMP, élimination du matériel à usage unique resté dans la chambre, information et traçabilité."],
+  retenir: ["La levée relève d'une prescription médicale, comme la mise en place.", "C. difficile et GEA : 48 h après les dernières diarrhées. Gale : 48 h après le début du traitement du résident, des contacts et de l'environnement.", "Tuberculose : au moins 15 jours de traitement efficace et amélioration clinique.", "À la levée : bionettoyage de fin de précaution, retrait de l'affiche et de l'unité mobile de protection (UMP), élimination du matériel à usage unique resté dans la chambre, information et traçabilité."],
   decisions: [
     { id: "m4d1", titre: "M. Caron, 50 heures", role: "Médecin · IDE",
       resident: { nom: "M. Caron", age: 82, chambre: "G10", tag: "PCC C. difficile" },
@@ -384,7 +384,7 @@ window.MODULES = [
       q: "Que faites-vous ?",
       type: "choice",
       options: [
-        { t: "Je demande au médecin la prescription de levée ; à la levée, protocole javel de la chambre, retrait de l'affiche et de l'UMP, information de M. Caron et de sa fille, traçabilité.", cat: "ok", fb: "Critère de la procédure : levée possible 48 h après l'arrêt des diarrhées, sur prescription." },
+        { t: "Je demande au médecin la prescription de levée ; à la levée, protocole javel de la chambre, retrait de l'affiche et de l'unité mobile de protection (UMP), information de M. Caron et de sa fille, traçabilité.", cat: "ok", fb: "Critère de la procédure : levée possible 48 h après l'arrêt des diarrhées, sur prescription." },
         { t: "Je maintiens jusqu'à la fin du traitement et à une recherche de toxine négative.", cat: "exces", fb: "Aucun contrôle de guérison n'est recommandé : la toxine peut rester détectable chez un patient guéri. Le critère est clinique." },
         { t: "L'AS retire l'affiche ce matin, puisque le critère est rempli.", cat: "ecart", fb: "La levée relève d'une prescription médicale, comme la mise en place." }
       ],
@@ -491,7 +491,7 @@ window.MODULES = [
       type: "multi", missCat: "risque",
       items: [
         { t: "Bionettoyage complet de la chambre selon le protocole javel", need: true },
-        { t: "Retrait de l'affiche et de l'UMP", need: true },
+        { t: "Retrait de l'affiche et de l'unité mobile de protection (UMP)", need: true },
         { t: "Élimination du matériel à usage unique resté dans la chambre", need: true },
         { t: "Information de M. Caron et de sa famille, traçabilité dans TITAN", need: true },
         { t: "Recherche de toxine pour confirmer la guérison", need: false, cat: "exces", why: "Pas de contrôle de guérison : le critère est clinique." },
