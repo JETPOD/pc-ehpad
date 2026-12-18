@@ -1,7 +1,7 @@
 /* Attestation de fin de parcours, commune aux serious games d'hygiène hospitalière.
    Tout est calculé dans le navigateur. Le nom saisi n'est ni stocké ni transmis.
    Seul le palier peut être compté par Plausible ("Attestation · <palier>"), sans score ni nom.
-   Usage : SGAttestation.open({ jeu, module, ratio, critical, color, track(eventName) }) */
+   Usage : SGAttestation.open({ jeu, module, referentiel, ratio, critical, color, track(eventName) }) */
 (() => {
   const SIGNATAIRE = "Dr Jean-Etienne Podik";
   const SERVICE = "EOH AHNAC";
@@ -64,7 +64,7 @@
   .sga-sign span{display:block;font-size:11pt;color:#4a5856}
   `;
 
-  let dlg, styleDone = false;
+  let dlg, printCleanup, styleDone = false;
   function ensureStyle(color) {
     if (!styleDone) { const s = document.createElement("style"); s.textContent = CSS; document.head.appendChild(s); styleDone = true; }
     document.documentElement.style.setProperty("--sga-c", color || "#0C5F5B");
@@ -91,7 +91,7 @@
       <p class="sga-fn">${esc(fn)}</p>
       <p class="sga-body">${verbe} <b>« ${esc(o.jeu)} »</b>${o.module ? `, ${esc(o.module)},` : ""} le ${date}.</p>
       <div><span class="sga-pal ${k === "participation" ? "p" : ""}">Palier atteint : ${P.label}</span></div>
-      <p class="sga-seuil">${seuil}</p>
+      <p class="sga-seuil">${seuil}${o.referentiel ? `<br>Référentiel BMR/BHRe : ${esc(o.referentiel)}` : ""}</p>
       <div class="sga-bottom">
         <div class="sga-ref">Référence : ${esc(ref(o.code))}<br>${esc(location.origin + location.pathname)}<br>Attestation délivrée à l'issue d'un outil pédagogique en ligne à partir de cas fictifs. Elle ne vaut ni validation des compétences ni action de DPC.</div>
         <div class="sga-sign"><div class="l"></div><b>${SIGNATAIRE}</b><span>${SERVICE}</span></div>
@@ -100,15 +100,28 @@
   }
 
   function print(o, k, name, fn) {
+    if (printCleanup) printCleanup();
     let box = document.getElementById("sga-print");
     if (!box) { box = document.createElement("div"); box.id = "sga-print"; document.body.appendChild(box); }
     box.innerHTML = docHTML(o, k, name, fn);
     const root = document.documentElement;
     root.classList.add("sga-printing");
-    const done = () => { root.classList.remove("sga-printing"); window.removeEventListener("afterprint", done); };
+    const media = window.matchMedia("print");
+    const onMedia = (e) => { if (!e.matches) done(); };
+    const done = () => {
+      root.classList.remove("sga-printing");
+      box.remove();
+      window.removeEventListener("afterprint", done);
+      window.removeEventListener("pagehide", done);
+      media.removeEventListener("change", onMedia);
+      printCleanup = null;
+    };
+    printCleanup = done;
     window.addEventListener("afterprint", done);
+    window.addEventListener("pagehide", done);
+    media.addEventListener("change", onMedia);
     try { const t = typeof o.track === "function" ? o.track : (n) => { if (typeof window.plausible === "function") window.plausible(n); }; t(PALIERS[k].event); } catch { /* Ne jamais bloquer le jeu. */ }
-    setTimeout(() => { try { window.print(); } catch { /* impression indisponible */ } setTimeout(done, 1500); }, 80);
+    try { window.print(); } catch { done(); }
   }
 
   function open(o) {
@@ -116,36 +129,44 @@
     ensureStyle(o.color);
     const k = palier(o.ratio, o.critical);
     const P = PALIERS[k];
+    if (printCleanup) printCleanup();
     if (dlg) dlg.remove();
-    dlg = document.createElement("dialog");
+    const dialog = dlg = document.createElement("dialog");
     dlg.className = "sga-dlg";
     dlg.setAttribute("aria-labelledby", "sga-t");
     const msg = k === "participation"
       ? "Le seuil de réussite n'est pas atteint pour ce parcours. Vous pouvez imprimer une attestation de participation, ou rejouer pour viser la réussite."
       : "Bravo, le seuil de réussite est atteint pour ce parcours.";
-    dlg.innerHTML = `<form class="sga-form" method="dialog">
+    dlg.innerHTML = `<form class="sga-form" method="dialog" autocomplete="off">
       <h2 id="sga-t">${P.titre}</h2>
       <div class="sga-badge ${k === "participation" ? "p" : ""}">Palier : ${P.label}</div>
       <p>${msg}</p>
       <label for="sga-name">Nom et prénom</label>
-      <input id="sga-name" maxlength="70" autocomplete="name" required>
+      <input id="sga-name" maxlength="70" autocomplete="off" required>
       <label for="sga-fn">Fonction et service (facultatif)</label>
-      <input id="sga-fn" maxlength="80" placeholder="Ex. IDE, service des urgences">
+      <input id="sga-fn" autocomplete="off" maxlength="80" placeholder="Ex. IDE, service des urgences">
       <div class="sga-err" id="sga-err" role="alert"></div>
       <div class="sga-actions"><button type="button" class="sga-no" value="cancel">Annuler</button><button type="submit" class="sga-ok">Imprimer ou enregistrer en PDF</button></div>
-      <p class="sga-small">Le nom reste sur votre appareil : il n'est ni enregistré ni transmis. Seul le palier atteint est compté de façon anonyme.</p>
+      <p class="sga-small">Le nom reste sur votre appareil : il n'est ni enregistré ni transmis. Seule la demande d'attestation par palier est comptée de façon anonyme.</p>
     </form>`;
     document.body.appendChild(dlg);
     const name = dlg.querySelector("#sga-name"), fn = dlg.querySelector("#sga-fn"), err = dlg.querySelector("#sga-err");
-    dlg.querySelector(".sga-no").addEventListener("click", () => dlg.close());
+    dlg.querySelector(".sga-no").addEventListener("click", () => dialog.close());
     dlg.querySelector("form").addEventListener("submit", (e) => {
       e.preventDefault();
       const n = name.value.trim();
       if (n.length < 2) { err.textContent = "Indiquez votre nom pour personnaliser l'attestation."; name.focus(); return; }
-      dlg.close();
-      print(o, k, n, fn.value.trim());
+      const f = fn.value.trim();
+      name.value = fn.value = "";
+      dialog.close();
+      dialog.remove();
+      print(o, k, n, f);
     });
-    dlg.addEventListener("close", () => setTimeout(() => dlg && dlg.remove(), 0));
+    dialog.addEventListener("close", () => {
+      name.value = fn.value = "";
+      dialog.remove();
+      if (dlg === dialog) dlg = null;
+    });
     dlg.showModal();
     name.focus();
     return k;

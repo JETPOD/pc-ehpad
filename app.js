@@ -37,6 +37,33 @@
   $("#brand").addEventListener("click", () => go("home"));
 
   function doneCount(m) { return m.decisions.filter((d) => st.answers[d.id]).length; }
+  const decisionCount = (mods) => mods.reduce((n, m) => n + m.decisions.length, 0);
+  const complete = (mods) => mods.every((m) => doneCount(m) === m.decisions.length);
+  const moduleScope = (m) => ({
+    id: m.id, label: m.metier ? `module métier ${m.metier} : ${m.titre}` : `module ${m.num} : ${m.titre}`,
+    mods: [m]
+  });
+  const SCOPES = [
+    { id: "core", label: "tronc commun", mods: CORE },
+    ...METIER.map(moduleScope),
+    { id: "full", label: "parcours intégral", mods: M }
+  ];
+
+  function attest(scope) {
+    if (!scope || !complete(scope.mods) || !window.SGAttestation) return;
+    const c = tally(scope.mods), n = decisionCount(scope.mods);
+    window.SGAttestation.open({
+      jeu: "Chambre par chambre", module: `${scope.label} (${n} décisions)`,
+      referentiel: refName(), code: "CPC", color: "#1e5a47",
+      ratio: c.ok / n, critical: c.risque
+    });
+  }
+
+  function trackCompletion(m) {
+    if (complete([m])) track(`Module ${m.num} terminé`);
+    if (complete(CORE)) track("Tronc commun terminé");
+    if (complete(M)) track("Parcours intégral terminé");
+  }
 
   function refSwitch() {
     return `<div class="seg" role="group" aria-label="Référentiel BMR et BHRe">
@@ -48,7 +75,7 @@
       if (st.ref === b.dataset.ref) return;
       st.ref = b.dataset.ref;
       // Les réponses aux questions divergentes sont réévaluées dans le nouveau référentiel.
-      M.forEach((m) => m.decisions.forEach((d) => { const a = st.answers[d.id]; if (a && d.div) a.cat = evaluate(d, a.raw).cat; }));
+      M.forEach((m) => m.decisions.forEach((d) => { const a = st.answers[d.id]; if (a && d.div) Object.assign(a, evaluate(d, a.raw)); }));
       rerender();
     }));
   }
@@ -249,6 +276,7 @@
       v && v.addEventListener("click", () => {
         const raw = Array.isArray(p.raw) ? [...p.raw] : p.raw;
         st.answers[d.id] = { raw, ...evaluate(d, raw) };
+        trackCompletion(st.mod);
         play();
         const fb = $("#fbz"); fb && fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
         $("#next") && $("#next").focus({ preventScroll: true });
@@ -262,21 +290,19 @@
     $("#prev").addEventListener("click", () => { if (st.idx > 0) { st.idx--; go("play"); } });
   }
 
-  function tally(m) {
+  function tally(mods = M) {
     const c = { ok: 0, risque: 0, exces: 0, ecart: 0 };
-    (m ? m.decisions : M.flatMap((x) => x.decisions)).forEach((d) => { const a = st.answers[d.id]; if (a) c[a.cat]++; });
+    (Array.isArray(mods) ? mods : [mods]).flatMap((m) => m.decisions).forEach((d) => { const a = st.answers[d.id]; if (a) c[a.cat]++; });
     return c;
   }
   const bars = (c, n) => `<div class="bars">${Object.keys(C).map((k) => `<div class="bar"><span>${C[k].label}</span><span class="t"><i style="width:${n ? (c[k] / n) * 100 : 0}%;background:${CATCOL[k]}"></i></span><b>${c[k]}</b></div>`).join("")}</div>`;
 
   /* ---------------- Fin de module ---------------- */
   function end(m) {
-    track(`Module ${m.num} terminé`);
+    if (!complete([m])) { startModule(m.id); return; }
     const c = tally(m), n = m.decisions.length;
     const grp = m.metier ? METIER : CORE;
     const next = grp[grp.indexOf(m) + 1];
-    const allDone = CORE.every((x) => doneCount(x) === x.decisions.length);
-    if (allDone && !st.finished) { st.finished = true; track("Parcours terminé"); }
     main.innerHTML = `<div style="--mc:${PCCOL[m.color]}">
       <p class="eyebrow">Module ${m.num} terminé</p>
       <h1>${esc(m.titre)} : ${c.ok} décision${c.ok > 1 ? "s" : ""} juste${c.ok > 1 ? "s" : ""} sur ${n}</h1>
@@ -291,7 +317,7 @@
       </div></div>`;
     next && $("#nx").addEventListener("click", () => startModule(next.id));
     $("#rp").addEventListener("click", () => go("report"));
-    $("#att").addEventListener("click", () => window.SGAttestation && window.SGAttestation.open({ jeu: "Chambre par chambre", module: `module ${m.num} : ${m.titre}`, code: "CPC", color: "#1e5a47", ratio: c.ok / n, critical: c.risque }));
+    $("#att").addEventListener("click", () => attest(moduleScope(m)));
     $("#rs").addEventListener("click", () => { m.decisions.forEach((d) => delete st.answers[d.id]); st.pending = null; startModule(m.id); });
   }
 
@@ -309,9 +335,19 @@
       ${forFile ? "" : ""}`;
   }
   function report() {
-    main.innerHTML = reportHtml() + `<div class="row noprint">${Object.keys(st.answers).length === TOTAL ? `<button class="btn" id="att">Obtenir mon attestation</button>` : ""}<button class="btn ${Object.keys(st.answers).length === TOTAL ? "ghost" : ""}" id="pr">Imprimer</button><button class="btn ghost" id="dl">Télécharger le bilan</button><button class="btn ghost" id="bk">Retour aux modules</button></div>`;
+    const attestationHtml = `<section class="card noprint" style="margin-top:1rem">
+      <h2>Mes attestations</h2>
+      <p class="small muted">Chaque attestation dépend uniquement des décisions et des erreurs à risque de son périmètre, selon le référentiel sélectionné.</p>
+      <div class="list">${SCOPES.map((scope) => {
+        const n = decisionCount(scope.mods), d = scope.mods.reduce((sum, m) => sum + doneCount(m), 0);
+        const label = scope.label.charAt(0).toUpperCase() + scope.label.slice(1);
+        return `<div><span>${esc(label)} · ${d}/${n}</span>${complete(scope.mods)
+          ? `<button class="btn ghost" data-att="${scope.id}" aria-label="Attestation : ${esc(label)}">Attestation</button>`
+          : '<span class="muted small">À terminer</span>'}</div>`;
+      }).join("")}</div></section>`;
+    main.innerHTML = attestationHtml + reportHtml() + `<div class="row noprint"><button class="btn" id="pr">Imprimer</button><button class="btn ghost" id="dl">Télécharger le bilan</button><button class="btn ghost" id="bk">Retour aux modules</button></div>`;
+    main.querySelectorAll("[data-att]").forEach((b) => b.addEventListener("click", () => attest(SCOPES.find((scope) => scope.id === b.dataset.att))));
     $("#pr").addEventListener("click", () => window.print());
-    $("#att") && $("#att").addEventListener("click", () => { const c = tally(); window.SGAttestation && window.SGAttestation.open({ jeu: "Chambre par chambre", module: `parcours complet des ${M.length} modules`, code: "CPC", color: "#1e5a47", ratio: c.ok / TOTAL, critical: c.risque }); });
     $("#bk").addEventListener("click", () => go("home"));
     $("#dl").addEventListener("click", () => {
       const css = [...document.styleSheets].map((s) => { try { return [...s.cssRules].map((r) => r.cssText).join("\n"); } catch { return ""; } }).join("\n");
