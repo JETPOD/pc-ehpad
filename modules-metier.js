@@ -18,7 +18,7 @@ window.MODULES.push(
   pitch: "Une journée d'aide-soignante à l'aile des Glycines. Repas, toilettes, constantes, transmissions : à chaque geste, le choix de la bonne protection, sans en faire trop.",
   color: "gale",
   retenir: [
-    "L'ASD est souvent la première à repérer un signe d'alerte (diarrhée, toux, démangeaisons) : elle prévient l'IDE sans attendre et applique les PS ; les précautions complémentaires restent prescrites.",
+    "L'ASD est souvent la première à repérer un signe d'alerte (diarrhée, toux, démangeaisons) : elle prévient l'IDE sans attendre et applique les précautions standard (PS) ; les précautions complémentaires restent prescrites.",
     "L'équipement suit la précaution : tablier et gants pour le change en contact, surblouse à manches longues pour la gale, masque chirurgical dès l'entrée en gouttelettes.",
     "Le matériel partagé (tensiomètre, thermomètre, récipient de vidange) se désinfecte entre deux résidents ; en précautions complémentaires, il reste dans la chambre.",
     "Les résidents se frictionnent aussi les mains : avant les repas, avant et après les activités, après les toilettes."
@@ -68,7 +68,7 @@ window.MODULES.push(
       q: "Que faites-vous ?",
       type: "choice",
       options: [
-        { t: "Je préviens l'IDE tout de suite, je réalise le change avec tablier et gants, j'élimine les protections dans la chambre, je fais une friction en sortant et je note les selles dans les transmissions.", cat: "ok", fb: "Le repérage précoce est le rôle clé de l'ASD. Les PS s'appliquent immédiatement ; l'IDE fait évaluer la situation pour que les précautions contact soient prescrites. Chaque cas compte pour repérer des cas groupés." },
+        { t: "Je préviens l'IDE tout de suite, je réalise le change avec tablier et gants, j'élimine les protections dans la chambre, je fais une friction en sortant et je note les selles dans les transmissions.", cat: "ok", fb: "Le repérage précoce est le rôle clé de l'ASD. Les précautions standard (PS) s'appliquent immédiatement ; l'IDE fait évaluer la situation pour que les précautions contact soient prescrites. Chaque cas compte pour repérer des cas groupés." },
         { t: "J'attends les transmissions de 18 h pour en parler.", cat: "risque", fb: "Une gastro-entérite se diffuse en quelques heures. Quatre heures de retard, ce sont des surfaces et des mains contaminées dans toute l'aile." },
         { t: "J'affiche moi-même les précautions contact sur la porte et je l'enferme dans sa chambre.", cat: "ecart", fb: "La mise en place des précautions complémentaires relève d'une prescription médicale. Enfermer un résident est une contention, qui exige une décision médicale encadrée." }
       ],
@@ -89,7 +89,7 @@ window.MODULES.push(
       refs: ["proc", "ps2017", "cdiff2006"] },
     { id: "m6d6", titre: "La toilette de Mme Fontaine", role: "ASD", div: true,
       resident: { nom: "Mme Fontaine", age: 81, chambre: "G06", tag: "Porteuse connue d'EPC (OXA-48)" },
-      ctx: "Mme Fontaine, porteuse digestive d'EPC, sans symptôme et continente, vous attend pour sa toilette au lavabo.",
+      ctx: "Mme Fontaine, porteuse digestive d'entérobactérie productrice de carbapénémase (EPC), sans symptôme et continente, vous attend pour sa toilette au lavabo.",
       q: "Comment organisez-vous ce soin ?",
       type: "choice",
       options: [
@@ -225,7 +225,7 @@ window.MODULES.push(
       refs: ["proc", "locaux2017", "cdge2025", "cdiff2006"] },
     { id: "m7d7", titre: "La chambre de Mme Fontaine", role: "ASH", div: true,
       resident: { nom: "Mme Fontaine", age: 81, chambre: "G06", tag: "Porteuse connue d'EPC (OXA-48)" },
-      ctx: "Mme Fontaine est porteuse digestive d'EPC, sans symptôme. Vous organisez l'entretien de sa chambre.",
+      ctx: "Mme Fontaine est porteuse digestive d'entérobactérie productrice de carbapénémase (EPC), sans symptôme. Vous organisez l'entretien de sa chambre.",
       q: "Quelle organisation retenez-vous ?",
       type: "choice",
       options: [
@@ -346,7 +346,7 @@ window.MODULES.push({
       q: "Que préparez-vous ?",
       type: "choice",
       options: [
-        { t: "J'indique son portage d'EPC dans le document de liaison et je préviens le service d'accueil ; c'est à l'hôpital de décider de son éventuel dépistage selon son propre protocole.", cat: "ok", fb: "Le HCSP demande d'informer l'établissement d'accueil du statut de porteur de BHRe (R21). Le dépistage n'est pas réalisé par l'EHPAD : il relève de l'établissement qui accueille le résident." },
+        { t: "J'indique son portage d'entérobactérie productrice de carbapénémase (EPC) dans le document de liaison et je préviens le service d'accueil ; c'est à l'hôpital de décider de son éventuel dépistage selon son propre protocole.", cat: "ok", fb: "Le HCSP demande d'informer l'établissement d'accueil du statut de porteur de BHRe (R21). Le dépistage n'est pas réalisé par l'EHPAD : il relève de l'établissement qui accueille le résident." },
         { t: "Je ne mentionne pas l'EPC pour éviter qu'on refuse ou retarde sa consultation.", cat: "risque", fb: "Sans information, l'hôpital ne peut pas appliquer les mesures adaptées et le risque de transmission à d'autres patients augmente. Le statut de porteur ne justifie aucun refus de soin." },
         { t: "Je réalise un écouvillonnage rectal la veille pour fournir un résultat récent.", cat: "exces", fb: "Le HCSP recommande de ne pas dépister les porteurs connus en EHPAD (R17, R52). Le statut connu suffit ; l'hôpital décidera selon son protocole." }
       ],

@@ -32,10 +32,10 @@ window.PC_TYPES = [
     mesures: ["Avant-bras dégagés, ongles courts sans vernis ni résine, aucun bijou ni montre", "Friction hydro-alcoolique (FHA) : technique de référence sur mains sèches, non souillées", "Gants seulement si risque de contact avec un liquide biologique, peau lésée ou muqueuse ; une paire par geste, retirée aussitôt", "Tablier à usage unique pour les soins mouillants ou souillants (toilette, change)", "Masque et lunettes si risque de projection ; masque pour toute personne qui tousse", "Excreta : lave-bassin ou sac protecteur, jamais de douchette", "Détergent-désinfectant pour le matériel partagé et les surfaces hautes, sans délai sur une surface souillée", "AES : ne pas recapuchonner, conteneur OPCT au plus près du soin"],
     levee: "Sans objet : elles ne se lèvent jamais." },
   { key: "pcc", nom: "Contact", sigle: "PCC", pour: "Diarrhée et gastro-entérite, Clostridioides difficile, gale, zona et varicelle (avec Air), BMR/BHRe selon le référentiel retenu.",
-    mesures: ["Affiche sur la porte et unité mobile de protection (UMP) devant la chambre", "friction hydro-alcoolique (FHA) avant d'entrer et impérativement avant de sortir", "Tablier pour les soins directs ; gants si contact avec liquides biologiques", "Matériel dédié qui reste dans la chambre ; déchets en sac jaune doublé en sortant", "Résident : hygiène des mains et change ou pansement refait avant de se déplacer", "Visiteurs : pas de tenue particulière, ne pas s'asseoir sur le lit, ne pas utiliser les WC de la chambre, PHA entrée et sortie", "Soins et bionettoyage en fin de tournée"],
+    mesures: ["Affiche sur la porte et unité mobile de protection (UMP) devant la chambre", "Friction hydro-alcoolique (FHA) avant d'entrer et impérativement avant de sortir", "Tablier pour les soins directs ; gants si contact avec liquides biologiques", "Matériel dédié qui reste dans la chambre ; déchets en sac jaune doublé en sortant", "Résident : hygiène des mains et change ou pansement refait avant de se déplacer", "Visiteurs : pas de tenue particulière, ne pas s'asseoir sur le lit, ne pas utiliser les WC de la chambre, produit hydro-alcoolique (PHA) entrée et sortie", "Soins et bionettoyage en fin de tournée"],
     levee: "GEA : 48 h après les dernières diarrhées. Gale : 48 h après le début du traitement (résident, contacts et environnement)." },
   { key: "cd", nom: "Contact renforcé C. difficile", sigle: "PCC CD", pour: "Infection à Clostridioides difficile (diarrhée).",
-    mesures: ["Surblouse et gants pour les soins, tablier en plus pour les soins mouillants", "En sortant : lavage eau et savon puis friction hydro-alcoolique ou FHA (le PHA n'agit pas sur les spores)", "Lingettes sporicides pour le matériel qui reste dans la chambre", "Linge en sac en tissu rouge puis sac plastique (SDEZ)", "Ménage en fin de circuit, protocole javel ; à la sortie du résident, protocole javel de la chambre"],
+    mesures: ["Surblouse et gants pour les soins, tablier en plus pour les soins mouillants", "En sortant : lavage eau et savon puis friction hydro-alcoolique (FHA), car le produit hydro-alcoolique (PHA) n'agit pas sur les spores", "Lingettes sporicides pour le matériel qui reste dans la chambre", "Linge en sac en tissu rouge puis sac plastique (SDEZ)", "Ménage en fin de circuit, protocole javel ; à la sortie du résident, protocole javel de la chambre"],
     levee: "48 h après les dernières diarrhées, sur prescription médicale. Pas de contrôle de guérison." },
   { key: "gale", nom: "Contact gale", sigle: "PCC G", pour: "Gale commune ; gale profuse ou hyperkératosique avec avis EOH, CPias et ARS.",
     mesures: ["Surblouse plastifiée à manches longues et gants", "En sortant : lavage eau et savon puis friction hydro-alcoolique (FHA)", "Visiteurs : surblouse et gants, lavage eau et savon puis FHA en sortant", "Linge de soins en sac rouge puis sac plastique (SDEZ) ; linge du résident traité par acaricide en sac fermé", "Traitement simultané du résident et des contacts du premier cercle"],
@@ -47,14 +47,14 @@ window.PC_TYPES = [
     mesures: ["FFP2 posé et ajusté (fit-check) avant d'entrer, retiré après être sorti", "Chambre individuelle obligatoire, porte fermée", "Aérer plusieurs fois par jour", "Déplacements strictement limités, résident masqué chirurgical s'il sort", "Visites limitées au maximum, visiteurs en FFP2", "Masques jetés dans le sac des déchets assimilés aux ordures ménagères (DAOM) sur l'unité mobile de protection (UMP) à l'extérieur de la chambre"],
     levee: "Tuberculose : au moins 15 jours de traitement efficace et amélioration clinique, sur avis médical." },
   { key: "pcp", nom: "Protecteur", sigle: "PCP", pour: "Résident immunodéprimé (neutropénie profonde notamment).",
-    mesures: ["Soins et bionettoyage en premier dans la tournée", "friction hydro-alcoolique (FHA) avant d'entrer, masque chirurgical pour entrer", "Visiteurs masqués, ne s'assoient pas sur le lit, n'utilisent pas les WC", "Linge filmé ; masques retirés et jetés à l'extérieur de la chambre", "Résident en FFP2 s'il sort de sa chambre"],
+    mesures: ["Soins et bionettoyage en premier dans la tournée", "Friction hydro-alcoolique (FHA) avant d'entrer, masque chirurgical pour entrer", "Visiteurs masqués, ne s'assoient pas sur le lit, n'utilisent pas les WC", "Linge filmé ; masques retirés et jetés à l'extérieur de la chambre", "Résident en FFP2 s'il sort de sa chambre"],
     levee: "Sur prescription, à la correction du déficit immunitaire." }
 ];
 
 window.DIVERGENCE = {
   titre: "BMR et BHRe en EHPAD : la procédure et les recommandations nationales divergent",
   texte: [
-    "La procédure Pôle MS v03 place les résidents porteurs de BMR ou de BHRe en précautions contact, lève les précautions complémentaires contact (PCC) BMR après 2 prélèvements négatifs à 1 semaine d'intervalle, ne lève jamais celles d'un porteur d'EPC et lève celles d'un contact EPC après 3 prélèvements négatifs.",
+    "La procédure Pôle MS v03 place les résidents porteurs de BMR ou de BHRe en précautions contact, lève les précautions complémentaires contact (PCC) BMR après 2 prélèvements négatifs à 1 semaine d'intervalle, ne lève jamais celles d'un porteur d'entérobactérie productrice de carbapénémase (EPC) et lève celles d'un contact EPC après 3 prélèvements négatifs.",
     "Le HCSP (juin 2026, R19 et R52) recommande de ne pas mettre en place de précautions complémentaires contact (PCC) en EHPAD pour les porteurs de BHRe et leurs contacts, de ne pas dépister les autres résidents ni les porteurs connus (sauf transfert en MCO), et de laisser l'accès aux espaces de vie avec hygiène des mains du résident. Les CPias d'Île-de-France et de Bretagne appliquent la même logique aux BMR : précautions standard strictes, l'EHPAD étant un lieu de vie.",
     "Le jeu propose les deux référentiels. Le mode « Procédure Pôle MS » est réglé par défaut. Un projet de version 04 de la procédure, aligné sur les recommandations nationales, est en cours de validation."
   ]
@@ -66,7 +66,7 @@ window.MODULES = [
   id: "m1", num: 1, titre: "Le socle", sous: "Précautions standard, pour tous, tout le temps",
   pitch: "Prise de poste à 6 h 45, aile des Glycines. Avant de parler de précautions complémentaires, la base : les gestes qui protègent tous les résidents, porteurs connus ou non.",
   color: "ps",
-  retenir: ["Les PS s'appliquent à tous les résidents, même sans statut infectieux connu : la plupart des porteurs ne sont pas identifiés.", "La friction hydro-alcoolique (FHA) est la technique de référence ; le lavage au savon est réservé aux mains visiblement souillées, à la gale et à C. difficile.", "Les gants protègent du liquide biologique, pas de la transmission croisée : une paire par geste, retirée aussitôt, puis FHA.", "Jamais de douchette sur un bassin, jamais de tenue lavée à domicile, jamais d'aiguille recapuchonnée."],
+  retenir: ["Les précautions standard (PS) s'appliquent à tous les résidents, même sans statut infectieux connu : la plupart des porteurs ne sont pas identifiés.", "La friction hydro-alcoolique (FHA) est la technique de référence ; le lavage au savon est réservé aux mains visiblement souillées, à la gale et à C. difficile.", "Les gants protègent du liquide biologique, pas de la transmission croisée : une paire par geste, retirée aussitôt, puis FHA.", "Jamais de douchette sur un bassin, jamais de tenue lavée à domicile, jamais d'aiguille recapuchonnée."],
   decisions: [
     { id: "m1d1", titre: "Prise de poste", role: "Tous les professionnels",
       ctx: "Vous arrivez au vestiaire. Vous portez votre alliance, une montre connectée, un vernis semi-permanent posé hier et un gilet à manches longues : il fait froid dans les couloirs ce matin.",
@@ -87,7 +87,7 @@ window.MODULES = [
       options: [
         { t: "Un tablier à usage unique pour toute la toilette ; des gants pour la toilette intime et le change seulement, retirés aussitôt, suivis d'une friction hydro-alcoolique (FHA).", cat: "ok", fb: "Le tablier protège la tenue lors d'un soin mouillant ou souillant. Les gants sont réservés au risque de contact avec un liquide biologique ou une muqueuse, une paire par geste." },
         { t: "Gants et tablier dès le début, la même paire de gants du visage jusqu'au change.", cat: "risque", fb: "Une paire de gants par geste. Passer du siège au visage, ou l'inverse, avec les mêmes gants déplace la flore d'une zone à l'autre et contamine l'environnement." },
-        { t: "Aucun équipement : M. Dupont n'est pas infecté.", cat: "risque", fb: "Les PS ne dépendent pas du statut infectieux. Le change expose aux urines et aux selles, d'où gants et tablier." },
+        { t: "Aucun équipement : M. Dupont n'est pas infecté.", cat: "risque", fb: "Les précautions standard (PS) ne dépendent pas du statut infectieux. Le change expose aux urines et aux selles, d'où gants et tablier." },
         { t: "Surblouse à manches longues, masque et gants pour tout soin, chez tous les résidents, par sécurité.", cat: "exces", fb: "Cet équipement systématique n'est pas recommandé. Il consomme du matériel, gêne la relation, et la surblouse est réservée aux expositions importantes ou à certaines précautions complémentaires." }
       ],
       refs: ["proc", "ps2017"] },
@@ -100,7 +100,7 @@ window.MODULES = [
         { t: "Juste après avoir retiré mes gants", need: true },
         { t: "Après avoir remonté la barrière du lit ou rangé l'adaptable", need: true },
         { t: "Avant de mettre et après avoir retiré un masque ou un tablier", need: true },
-        { t: "Sur des mains visiblement souillées, pour gagner du temps", need: false, cat: "risque", why: "Mains souillées : lavage eau et savon, séchage, puis friction si besoin. Le PHA n'agit pas sur une souillure." },
+        { t: "Sur des mains visiblement souillées, pour gagner du temps", need: false, cat: "risque", why: "Mains souillées : lavage eau et savon, séchage, puis friction si besoin. Le produit hydro-alcoolique (PHA) n'agit pas sur une souillure." },
         { t: "Sur des mains encore mouillées, juste après un lavage", need: false, cat: "risque", why: "La friction se fait sur mains sèches ; l'eau dilue le produit et réduit son efficacité." }
       ],
       fbOk: "Ce sont les indications de l'hygiène des mains : avant et après contact avec le résident, après contact avec son environnement, autour de la pose et du retrait des équipements.",
@@ -133,7 +133,7 @@ window.MODULES = [
       q: "Quelle est la bonne réaction ?",
       type: "choice",
       options: [
-        { t: "Je lui propose un masque chirurgical et des mouchoirs à usage unique, je l'aide à se frictionner les mains, et je préviens l'IDE pour une évaluation.", cat: "ok", fb: "Hygiène respiratoire des PS : faire porter un masque à toute personne qui tousse, mouchoir à usage unique jeté aussitôt, hygiène des mains. L'évaluation médicale décidera d'éventuelles précautions gouttelettes." },
+        { t: "Je lui propose un masque chirurgical et des mouchoirs à usage unique, je l'aide à se frictionner les mains, et je préviens l'IDE pour une évaluation.", cat: "ok", fb: "Hygiène respiratoire des précautions standard (PS) : faire porter un masque à toute personne qui tousse, mouchoir à usage unique jeté aussitôt, hygiène des mains. L'évaluation médicale décidera d'éventuelles précautions gouttelettes." },
         { t: "Je la raccompagne en chambre et je mets en place des précautions Air.", cat: "exces", fb: "Une toux isolée ne relève pas des précautions Air, réservées à la tuberculose, à la rougeole et à la varicelle. Toute précaution complémentaire repose sur une prescription médicale." },
         { t: "Je ne fais rien tant qu'il n'y a pas de prescription.", cat: "risque", fb: "L'hygiène respiratoire fait partie des PS et ne nécessite aucune prescription." }
       ],
@@ -165,7 +165,7 @@ window.MODULES = [
   id: "m2", num: 2, titre: "Le bon type", sous: "Choisir la précaution selon le mode de transmission",
   pitch: "Huit résidents, huit situations. Le type de précaution dépend du mode de transmission de l'agent : contact, gouttelettes, air, ou protection d'un résident fragile.",
   color: "pcc",
-  retenir: ["Le type de précaution suit le mode de transmission, pas la gravité perçue.", "C. difficile et gale : lavage eau et savon puis friction, car le PHA n'agit pas sur les spores ni sur le sarcopte.", "Air : FFP2 avant d'entrer, porte fermée. Gouttelettes : masque chirurgical dès l'entrée.", "En EHPAD, la précaution ne doit pas priver le résident de sa vie sociale sans raison : chaque mesure se discute au cas par cas."],
+  retenir: ["Le type de précaution suit le mode de transmission, pas la gravité perçue.", "C. difficile et gale : lavage eau et savon puis friction, car le produit hydro-alcoolique (PHA) n'agit pas sur les spores ni sur le sarcopte.", "Air : FFP2 avant d'entrer, porte fermée. Gouttelettes : masque chirurgical dès l'entrée.", "En EHPAD, la précaution ne doit pas priver le résident de sa vie sociale sans raison : chaque mesure se discute au cas par cas."],
   decisions: [
     { id: "m2d1", titre: "Diarrhées et vomissements", role: "IDE · médecin coordonnateur",
       resident: { nom: "Mme Bernard", age: 88, chambre: "G05", tag: "3 selles liquides, vomissements" },
@@ -185,8 +185,8 @@ window.MODULES = [
       q: "Quelle conduite retenez-vous ?",
       type: "choice",
       options: [
-        { t: "précautions complémentaires contact (PCC) renforcées C. difficile : surblouse et gants, lavage eau et savon puis friction hydro-alcoolique (FHA) en sortant, lingettes sporicides, linge en sac rouge puis sac plastique, protocole javel.", cat: "ok", fb: "C'est la fiche « CD » de la procédure. Les spores résistent aux produits hydro-alcooliques : le lavage les élimine mécaniquement, la friction complète." },
-        { t: "PCC habituelles avec FHA seule, comme pour une gastro-entérite.", cat: "risque", fb: "Le PHA n'a pas d'action sur les spores de C. difficile. Sans lavage au savon, les mains restent contaminées." },
+        { t: "Précautions complémentaires contact (PCC) renforcées C. difficile : surblouse et gants, lavage eau et savon puis friction hydro-alcoolique (FHA) en sortant, lingettes sporicides, linge en sac rouge puis sac plastique, protocole javel.", cat: "ok", fb: "C'est la fiche « CD » de la procédure. Les spores résistent aux produits hydro-alcooliques : le lavage les élimine mécaniquement, la friction complète." },
+        { t: "PCC habituelles avec FHA seule, comme pour une gastro-entérite.", cat: "risque", fb: "Le produit hydro-alcoolique (PHA) n'a pas d'action sur les spores de C. difficile. Sans lavage au savon, les mains restent contaminées." },
         { t: "PCC renforcées et traitement préventif des voisins de chambre.", cat: "exces", fb: "Aucun traitement préventif n'est indiqué pour les contacts. La prévention repose sur l'hygiène des mains, l'environnement et le bon usage des antibiotiques." }
       ],
       refs: ["proc", "bzh2026"] },
@@ -198,7 +198,7 @@ window.MODULES = [
       options: [
         { t: "Gouttelettes : masque chirurgical dès l'entrée, lunettes si risque de projection, maintien en chambre surtout pour les repas, masque pour Mme Petit si elle sort, visiteurs informés et masqués.", cat: "ok", fb: "Ce sont les mesures de la fiche gouttelettes et du HCSP pour les IRA en EHPAD : masque de soin, maintien en chambre si possible, limitation et information des visites." },
         { t: "Air : FFP2 pour tous, porte fermée.", cat: "exces", fb: "La grippe relève des précautions gouttelettes. Le FFP2 se réserve aux gestes à risque d'aérosolisation (aspiration, prélèvement nasopharyngé)." },
-        { t: "Précautions standard seules, puisqu'elle est vaccinée.", cat: "risque", fb: "La vaccination réduit le risque de forme grave mais n'empêche pas la transmission. Une grippe confirmée justifie des PCG." },
+        { t: "Précautions standard seules, puisqu'elle est vaccinée.", cat: "risque", fb: "La vaccination réduit le risque de forme grave mais n'empêche pas la transmission. Une grippe confirmée justifie des précautions complémentaires gouttelettes (PCG)." },
         { t: "Gouttelettes, et suppression de toutes les visites jusqu'à la fin de l'hiver.", cat: "exces", fb: "Les visites se limitent pendant la durée des PCG, avec information et masque. Une suppression prolongée n'est pas proportionnée." }
       ],
       refs: ["proc", "resp2013", "ira2012"] },
@@ -219,8 +219,8 @@ window.MODULES = [
       q: "Quelle conduite retenez-vous ?",
       type: "choice",
       options: [
-        { t: "précautions complémentaires contact (PCC) gale : surblouse plastifiée et gants, lavage eau et savon puis friction hydro-alcoolique (FHA) en sortant, linge en sac rouge puis sac plastique, linge personnel traité par acaricide en sac fermé, traitement simultané des contacts du premier cercle.", cat: "ok", fb: "C'est la fiche « G » de la procédure, complétée par le HCSP : en gale commune, tous les contacts du premier cercle, même sans symptôme, sont traités en même temps que le cas." },
-        { t: "PCC avec FHA seule, et traitement de Mme Robert uniquement.", cat: "risque", fb: "Le PHA n'agit pas sur le sarcopte ; et sans traitement simultané des contacts, la gale revient." },
+        { t: "Précautions complémentaires contact (PCC) gale : surblouse plastifiée et gants, lavage eau et savon puis friction hydro-alcoolique (FHA) en sortant, linge en sac rouge puis sac plastique, linge personnel traité par acaricide en sac fermé, traitement simultané des contacts du premier cercle.", cat: "ok", fb: "C'est la fiche « G » de la procédure, complétée par le HCSP : en gale commune, tous les contacts du premier cercle, même sans symptôme, sont traités en même temps que le cas." },
+        { t: "PCC avec FHA seule, et traitement de Mme Robert uniquement.", cat: "risque", fb: "Le produit hydro-alcoolique (PHA) n'agit pas sur le sarcopte ; et sans traitement simultané des contacts, la gale revient." },
         { t: "Chambre fermée à clé et repas en chambre pendant trois semaines.", cat: "exces", fb: "La levée intervient 48 h après le début du traitement. Fermer une chambre à clé constitue une privation de liberté sans fondement." }
       ],
       refs: ["proc", "gale2012"] },
@@ -230,7 +230,7 @@ window.MODULES = [
       q: "Quelle précaution est adaptée ?",
       type: "choice",
       options: [
-        { t: "Précautions protecteur : soins et bionettoyage en premier, friction hydro-alcoolique (FHA) et masque chirurgical pour entrer, visiteurs masqués, linge filmé, FFP2 pour elle si elle sort.", cat: "ok", fb: "Les PCP protègent le résident immunodéprimé de l'extérieur. C'est l'inverse des autres précautions, d'où le passage en premier dans la tournée." },
+        { t: "Précautions protecteur : soins et bionettoyage en premier, friction hydro-alcoolique (FHA) et masque chirurgical pour entrer, visiteurs masqués, linge filmé, FFP2 pour elle si elle sort.", cat: "ok", fb: "Les précautions complémentaires protecteur (PCP) protègent le résident immunodéprimé de l'extérieur. C'est l'inverse des autres précautions, d'où le passage en premier dans la tournée." },
         { t: "Précautions contact, avec soins en fin de tournée.", cat: "ecart", fb: "Mme Girard n'est pas source de transmission : les précautions complémentaires contact (PCC) ne la protègent pas, et passer en dernier l'expose à ce que la tournée a ramassé." },
         { t: "Précautions Air, porte fermée.", cat: "exces", fb: "La porte fermée et le FFP2 des soignants ne correspondent pas au besoin d'une résidente neutropénique." }
       ],
@@ -243,7 +243,7 @@ window.MODULES = [
       options: [
         { t: "Précautions contact (affiche, unité mobile de protection ou UMP, tablier pour les soins directs, matériel dédié), et maintien des repas en salle avec hygiène des mains avant et après.",
           cat: { loc: "ok", nat: "exces" },
-          fb: { loc: "C'est la conduite de la procédure Pôle MS : précautions complémentaires contact (PCC) pour une BMR, sans priver le résident de la vie collective. Les mesures géographiques (chambre individuelle) se discutent au cas par cas.", nat: "Le CPias Île-de-France et le CPias Bretagne ne recommandent pas de PCC pour les BMR en EHPAD : l'EHPAD est un lieu de vie, et des PS strictes suffisent. L'affiche et l'unité mobile de protection (UMP) sont ici des mesures excessives." } },
+          fb: { loc: "C'est la conduite de la procédure Pôle MS : précautions complémentaires contact (PCC) pour une BMR, sans priver le résident de la vie collective. Les mesures géographiques (chambre individuelle) se discutent au cas par cas.", nat: "Le CPias Île-de-France et le CPias Bretagne ne recommandent pas de PCC pour les BMR en EHPAD : l'EHPAD est un lieu de vie, et des précautions standard (PS) strictes suffisent. L'affiche et l'unité mobile de protection (UMP) sont ici des mesures excessives." } },
         { t: "Précautions standard strictes : hygiène des mains, protection de la tenue, gestion rigoureuse des excreta, matériel dédié ou désinfecté, information transmise en cas d'hospitalisation ; repas en salle avec hygiène des mains.",
           cat: { loc: "ecart", nat: "ok" },
           fb: { loc: "Cette conduite correspond aux recommandations régionales récentes, mais la procédure Pôle MS v03 prévoit des PCC pour les BMR. Tant que la procédure n'est pas mise à jour, l'appliquer seule constitue un écart.", nat: "C'est la conduite recommandée par les CPias en EHPAD : pas de PCC, mais des PS strictes, surtout pour les excreta, avec transmission de l'information aux soignants et en cas d'hospitalisation." } },
@@ -270,7 +270,7 @@ window.MODULES = [
   id: "m3", num: 3, titre: "La mise en place", sous: "Prescription, affichage, chariot, tournée, famille",
   pitch: "M. Caron vient d'être placé en précautions C. difficile. Tout se joue dans l'organisation : qui décide, qui informe, ce qu'on met sur le chariot, dans quel ordre on entre et on sort.",
   color: "cd",
-  retenir: ["Mise en place et levée relèvent d'une prescription médicale, avec information du médecin coordonnateur ou de l'IDEC.", "L'affiche indique le type de précautions, jamais le diagnostic : le secret s'applique aussi aux autres résidents.", "Résident informé et information tracée dans TITAN ; famille et visiteurs informés par l'équipe.", "Tournée : PCP en premier, précautions complémentaires contact (PCC), PCG et PCA en dernier. Ambulanciers et établissement d'accueil prévenus en cas de transfert."],
+  retenir: ["Mise en place et levée relèvent d'une prescription médicale, avec information du médecin coordonnateur ou de l'IDEC.", "L'affiche indique le type de précautions, jamais le diagnostic : le secret s'applique aussi aux autres résidents.", "Résident informé et information tracée dans TITAN ; famille et visiteurs informés par l'équipe.", "Tournée : précautions complémentaires protecteur (PCP) en premier, précautions complémentaires contact (PCC), précautions complémentaires gouttelettes (PCG) et précautions complémentaires air (PCA) en dernier. Ambulanciers et établissement d'accueil prévenus en cas de transfert."],
   decisions: [
     { id: "m3d1", titre: "Les étapes obligatoires", role: "IDE · IDEC",
       resident: { nom: "M. Caron", age: 82, chambre: "G10", tag: "Précautions contact C. difficile" },
@@ -306,7 +306,7 @@ window.MODULES = [
       q: "Remettez les étapes dans l'ordre, de l'entrée à la sortie.",
       type: "order", wrongCat: "risque",
       items: [
-        "friction hydro-alcoolique (FHA) avant d'entrer",
+        "Friction hydro-alcoolique (FHA) avant d'entrer",
         "Surblouse et gants (tablier en plus pour le change)",
         "Réaliser le soin avec le matériel dédié",
         "Déchets en sac jaune, laissé dans la chambre",
@@ -314,7 +314,7 @@ window.MODULES = [
         "Lavage eau et savon, puis FHA en sortant"
       ],
       accept: [[0, 1, 2, 3, 4, 5]],
-      fbOk: "La friction ouvre la séquence ; les équipements se retirent dans la chambre ; le lavage au savon suivi de la friction la ferme, car le PHA seul n'élimine pas les spores.",
+      fbOk: "La friction ouvre la séquence ; les équipements se retirent dans la chambre ; le lavage au savon suivi de la friction la ferme, car le produit hydro-alcoolique (PHA) seul n'élimine pas les spores.",
       fbKo: "L'ordre attendu : FHA, surblouse et gants, soin, déchets en sac jaune dans la chambre, retrait des équipements dans la chambre, puis lavage eau et savon suivi d'une FHA en sortant.",
       refs: ["proc"] },
     { id: "m3d4", titre: "L'ordre de la tournée", role: "AS · IDE",
@@ -323,7 +323,7 @@ window.MODULES = [
       type: "order", wrongCat: "risque",
       items: ["Mme Girard (protecteur)", "M. Dupont (précautions standard)", "Mme Petit (gouttelettes)", "M. Caron (contact C. difficile)"],
       accept: [[0, 1, 2, 3], [0, 1, 3, 2]],
-      fbOk: "Le résident en précautions protecteur passe en premier, les résidents en précautions complémentaires contact (PCC), PCG ou PCA en dernier, quand c'est possible. Entre Mme Petit et M. Caron, l'ordre se discute selon l'organisation.",
+      fbOk: "Le résident en précautions protecteur passe en premier, les résidents en précautions complémentaires contact (PCC), précautions complémentaires gouttelettes (PCG) ou précautions complémentaires air (PCA) en dernier, quand c'est possible. Entre Mme Petit et M. Caron, l'ordre se discute selon l'organisation.",
       fbKo: "Le résident protégé (PCP) passe en premier ; ceux qui sont en précautions contact, gouttelettes ou air passent en dernier, après les résidents en précautions standard.",
       refs: ["proc"] },
     { id: "m3d5", titre: "La fille de M. Caron", role: "IDE · AS",
@@ -353,7 +353,7 @@ window.MODULES = [
       q: "Que lui proposez-vous ?",
       type: "choice",
       options: [
-        { t: "Séance en chambre, masque chirurgical dès l'entrée, friction hydro-alcoolique (FHA), matériel désinfecté après usage ; rééducation collective reprise après la levée.", cat: "ok", fb: "La procédure engage aussi les paramédicaux extérieurs. Pendant les PCG, le résident reste en chambre si possible." },
+        { t: "Séance en chambre, masque chirurgical dès l'entrée, friction hydro-alcoolique (FHA), matériel désinfecté après usage ; rééducation collective reprise après la levée.", cat: "ok", fb: "La procédure engage aussi les paramédicaux extérieurs. Pendant les précautions complémentaires gouttelettes (PCG), le résident reste en chambre si possible." },
         { t: "Séance en salle, Mme Petit porte un masque, ça suffit.", cat: "risque", fb: "Le masque de la résidente réduit l'émission mais ne permet pas une activité de groupe en espace clos pendant la phase contagieuse." },
         { t: "Pas de kinésithérapie pendant quinze jours.", cat: "exces", fb: "Interrompre la rééducation d'une résidente de 90 ans expose à une perte d'autonomie. La séance se fait en chambre." }
       ],
@@ -397,7 +397,7 @@ window.MODULES = [
       options: [
         { t: "Je lève les précautions complémentaires contact (PCC) de Mme Bernard sur prescription, mais je maintiens les mesures collectives de l'aile jusqu'à 48 heures après la fin des signes du dernier cas.", cat: "ok", fb: "Critère individuel : 48 h après les dernières diarrhées. En situation épidémique, les mesures collectives se lèvent 48 h après la fin des signes du dernier cas (repère CPias Bretagne)." },
         { t: "Je lève tout dans l'aile, Mme Bernard étant guérie.", cat: "risque", fb: "Le dernier cas date d'hier : l'épisode est encore actif." },
-        { t: "Je maintiens les PCC de Mme Bernard jusqu'à la fin de l'épidémie.", cat: "exces", fb: "Après 48 h sans symptôme, le risque de transmission devient faible, même si l'excrétion peut persister : les PS strictes prennent le relais. La maintenir en PCC n'a plus de justification individuelle." }
+        { t: "Je maintiens les PCC de Mme Bernard jusqu'à la fin de l'épidémie.", cat: "exces", fb: "Après 48 h sans symptôme, le risque de transmission devient faible, même si l'excrétion peut persister : les précautions standard (PS) strictes prennent le relais. La maintenir en PCC n'a plus de justification individuelle." }
       ],
       refs: ["proc", "bzh2026", "gea2010"] },
     { id: "m4d3", titre: "Mme Robert, 49 heures", role: "Médecin · IDE",
@@ -417,7 +417,7 @@ window.MODULES = [
       q: "Que proposez-vous ?",
       type: "choice",
       options: [
-        { t: "Je maintiens les PCG et je prévois la réévaluation pour une levée vers J8, selon le protocole en vigueur ; en attendant, je lui explique pourquoi.", cat: "ok", fb: "La procédure ne fixe pas de durée pour la grippe ; le HCSP renvoie au protocole de l'établissement. Le repère du CPias Bretagne est de 8 jours après le début des signes, car la personne âgée excrète le virus plus longtemps." },
+        { t: "Je maintiens les précautions complémentaires gouttelettes (PCG) et je prévois la réévaluation pour une levée vers J8, selon le protocole en vigueur ; en attendant, je lui explique pourquoi.", cat: "ok", fb: "La procédure ne fixe pas de durée pour la grippe ; le HCSP renvoie au protocole de l'établissement. Le repère du CPias Bretagne est de 8 jours après le début des signes, car la personne âgée excrète le virus plus longtemps." },
         { t: "Je lève : elle n'a plus de fièvre.", cat: "risque", fb: "L'apyrexie ne signe pas la fin de la contagiosité chez la personne âgée." },
         { t: "Je maintiens jusqu'à une PCR négative.", cat: "exces", fb: "Aucun contrôle virologique n'est recommandé pour lever les précautions de la grippe." }
       ],
@@ -428,7 +428,7 @@ window.MODULES = [
       q: "Que décidez-vous ?",
       type: "choice",
       options: [
-        { t: "Je maintiens les PCA jusqu'à au moins 15 jours de traitement efficace et amélioration clinique, puis j'en discute avec le médecin qui suit le traitement ; je fais le lien avec le CLAT pour le dépistage des contacts.", cat: "ok", fb: "Repère CPias Bretagne : 15 jours après le début d'un traitement efficace. La sensibilité de la souche conditionne l'efficacité du traitement." },
+        { t: "Je maintiens les précautions complémentaires air (PCA) jusqu'à au moins 15 jours de traitement efficace et amélioration clinique, puis j'en discute avec le médecin qui suit le traitement ; je fais le lien avec le CLAT pour le dépistage des contacts.", cat: "ok", fb: "Repère CPias Bretagne : 15 jours après le début d'un traitement efficace. La sensibilité de la souche conditionne l'efficacité du traitement." },
         { t: "Je lève : la toux diminue.", cat: "risque", fb: "Six jours de traitement ne suffisent pas, et la souche pourrait être résistante." },
         { t: "Je maintiens jusqu'à la fin des six mois de traitement.", cat: "exces", fb: "Sous traitement efficace, la contagiosité chute en quelques semaines. Six mois d'isolement seraient une privation injustifiée." }
       ],
@@ -442,7 +442,7 @@ window.MODULES = [
         { t: "Levée des précautions complémentaires contact (PCC) après 2 prélèvements négatifs à une semaine d'intervalle, sur prescription.",
           cat: { loc: "ok", nat: "exces" },
           fb: { loc: "C'est le critère de levée de la procédure Pôle MS v03 pour une BMR.", nat: "Selon les CPias, il n'y a pas de PCC pour une BMR en EHPAD, donc pas de levée à organiser ni de prélèvements de contrôle : un ECBU chez un résident asymptomatique risque surtout de déclencher des antibiotiques inutiles." } },
-        { t: "Pas de prélèvement de contrôle : PS strictes, information portée au dossier et transmise en cas d'hospitalisation.",
+        { t: "Pas de prélèvement de contrôle : précautions standard (PS) strictes, information portée au dossier et transmise en cas d'hospitalisation.",
           cat: { loc: "ecart", nat: "ok" },
           fb: { loc: "Cette conduite suit les recommandations régionales, mais la procédure v03 prévoit un critère de levée à 2 prélèvements négatifs. C'est un écart tant que la procédure n'est pas révisée.", nat: "C'est la logique des CPias et du HCSP pour les BHRe : pas de dépistage de contrôle en EHPAD, PS strictes et information des soignants et de l'établissement d'accueil." } },
         { t: "Je lève dès que l'ECBU est négatif une fois.",
@@ -452,13 +452,13 @@ window.MODULES = [
       refs: ["proc", "idf2023", "bzh2026"] },
     { id: "m4d7", titre: "Mme Fontaine, porteuse d'EPC", role: "Médecin coordonnateur · IDEC", div: true,
       resident: { nom: "Mme Fontaine", age: 81, chambre: "G06", tag: "Porteuse connue d'EPC (OXA-48)" },
-      chrono: ["Portage digestif d'EPC connu depuis une hospitalisation l'an dernier", "Aucun symptôme, continente, aime le salon de l'aile"],
+      chrono: ["Portage digestif d'entérobactérie productrice de carbapénémase (EPC) connu depuis une hospitalisation l'an dernier", "Aucun symptôme, continente, aime le salon de l'aile"],
       q: "Quelle conduite retenez-vous ?",
       type: "choice",
       options: [
-        { t: "précautions complémentaires contact (PCC) maintenues sans levée, avec accès au salon après hygiène des mains et bionettoyage quotidien de la chambre.",
+        { t: "Précautions complémentaires contact (PCC) maintenues sans levée, avec accès au salon après hygiène des mains et bionettoyage quotidien de la chambre.",
           cat: { loc: "ok", nat: "exces" },
-          fb: { loc: "La procédure v03 prévoit de ne pas lever l'isolement d'une porteuse d'EPC. Garder l'accès au salon avec hygiène des mains préserve sa vie sociale.", nat: "Le HCSP (R52) recommande de ne pas mettre en place de PCC en EHPAD pour un porteur de BHRe. Les mesures clés sont des PS rigoureuses, le bionettoyage quotidien, l'accès aux espaces de vie avec friction hydro-alcoolique (FHA) et l'appel à l'équipe d'hygiène." } },
+          fb: { loc: "La procédure v03 prévoit de ne pas lever l'isolement d'une porteuse d'EPC. Garder l'accès au salon avec hygiène des mains préserve sa vie sociale.", nat: "Le HCSP (R52) recommande de ne pas mettre en place de PCC en EHPAD pour un porteur de BHRe. Les mesures clés sont des précautions standard (PS) rigoureuses, le bionettoyage quotidien, l'accès aux espaces de vie avec friction hydro-alcoolique (FHA) et l'appel à l'équipe d'hygiène." } },
         { t: "Pas de PCC : PS rigoureuses, bionettoyage quotidien, FHA de Mme Fontaine avant et après le salon, avis de l'équipe d'hygiène, information de l'établissement d'accueil en cas de transfert.",
           cat: { loc: "ecart", nat: "ok" },
           fb: { loc: "C'est la recommandation HCSP de juin 2026, plus récente que la procédure v03, qui prévoit encore des PCC. Signalez cette divergence à l'EOH pour une mise à jour.", nat: "C'est la conduite HCSP 2026 (R39, R51, R52) : en EHPAD, le risque de transmission est faible si les PS sont bien appliquées." } },
@@ -473,10 +473,10 @@ window.MODULES = [
       q: "Que faites-vous pour Mme Clément ?",
       type: "choice",
       options: [
-        { t: "précautions complémentaires contact (PCC) de contact, levées après 3 prélèvements négatifs à une semaine d'intervalle.",
+        { t: "Précautions complémentaires contact (PCC) de contact, levées après 3 prélèvements négatifs à une semaine d'intervalle.",
           cat: { loc: "ok", nat: "exces" },
-          fb: { loc: "C'est le critère de la procédure v03 pour un contact EPC.", nat: "Le HCSP (R52) recommande de ne pas mettre de PCC pour les contacts et de ne pas les dépister en EHPAD, sauf épidémie avérée ou suspectée, sur stratégie décidée avec l'équipe d'hygiène et le CPias." } },
-        { t: "Ni PCC ni dépistage hors épidémie : PS strictes, et alerte de l'équipe d'hygiène si un cas secondaire apparaît.",
+          fb: { loc: "C'est le critère de la procédure v03 pour un contact entérobactérie productrice de carbapénémase (EPC).", nat: "Le HCSP (R52) recommande de ne pas mettre de PCC pour les contacts et de ne pas les dépister en EHPAD, sauf épidémie avérée ou suspectée, sur stratégie décidée avec l'équipe d'hygiène et le CPias." } },
+        { t: "Ni PCC ni dépistage hors épidémie : précautions standard (PS) strictes, et alerte de l'équipe d'hygiène si un cas secondaire apparaît.",
           cat: { loc: "ecart", nat: "ok" },
           fb: { loc: "Conforme au HCSP 2026, mais en écart avec la procédure v03 qui prévoit 3 prélèvements. À arbitrer en EOH.", nat: "Conforme au HCSP 2026 : pas de dépistage des contacts en EHPAD, sauf en cas d'épidémie (R53)." } },
         { t: "Je la transfère dans une autre chambre double avec une nouvelle voisine, pour éviter qu'elle reste exposée.",
