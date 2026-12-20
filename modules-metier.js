@@ -404,7 +404,7 @@ window.MODULES.push({
       q: "Que décidez-vous ?",
       type: "choice",
       options: [
-        { t: "Pas d'antibiotique ni d'ECBU de contrôle. Je note « bactériurie asymptomatique » dans le dossier et je rappelle à l'équipe qu'odeur et aspect des urines ne justifient ni bandelette ni ECBU ; on surveille les signes cliniques.", cat: "ok", fb: "Une bactériurie asymptomatique n'est pas une indication d'antibiothérapie, y compris pour une BMR. Chez la personne âgée, une infection se repère sur des signes cliniques, même atypiques (confusion, chute, fièvre), et non sur l'aspect des urines." },
+        { t: "Pas d'antibiotique ni d'ECBU de contrôle. Je note « bactériurie asymptomatique » dans le dossier et je rappelle à l'équipe qu'odeur et aspect des urines ne justifient ni bandelette ni ECBU ; on surveille les signes cliniques.", cat: "ok", fb: "Une bactériurie asymptomatique n'est pas une indication d'antibiothérapie, y compris pour une BMR. Chez la personne âgée, une confusion ou une chute isolée doit conduire à rechercher d'autres causes et à réévaluer le résident. Un ECBU positif ne suffit pas à établir le diagnostic d'infection urinaire." },
         { t: "Je prescris un antibiotique adapté à l'antibiogramme pendant 7 jours pour éliminer la BLSE.", cat: "risque", fb: "Traiter une colonisation n'éradique pas durablement la BLSE, expose aux effets indésirables, sélectionne des résistances et favorise C. difficile. La HAS rappelle qu'il n'y a pas lieu de traiter une bactériurie asymptomatique." },
         { t: "Pas de traitement, mais un ECBU de contrôle chaque semaine jusqu'à négativation.", cat: "exces", fb: "Un ECBU de contrôle n'est indiqué qu'en cas d'évolution défavorable d'une infection traitée ou de certaines infections compliquées. Chez un porteur, il ne fera que retrouver la colonisation et poussera à traiter." }
       ],
@@ -440,7 +440,7 @@ window.MODULES.push({
         { t: "Je m'assure que la déclaration obligatoire est faite et que l'ARS et le CLAT sont informés sans délai", need: true },
         { t: "Je prépare avec l'IDEC la liste des contacts (résidents, personnel, visiteurs réguliers) et la durée d'exposition pour le CLAT", need: true },
         { t: "J'informe la médecine du travail, qui organise le suivi du personnel avec le CLAT", need: true },
-        { t: "Je prescris les précautions air (FFP2 pour le personnel, porte fermée) à son retour, tant que le service hospitalier ne les a pas levées", need: true },
+        { t: "Je prescris les précautions air (FFP2 pour le personnel, porte fermée) à son retour, jusqu'à décision médicale de levée, après évaluation de la contagiosité et de l'efficacité du traitement, en lien avec le service hospitalier et le CLAT", need: true },
         { t: "Je fais réaliser dès demain un test IGRA à tous les résidents et à tout le personnel", need: false, cat: "exces", why: "C'est le CLAT qui définit les contacts à dépister et le calendrier : un test trop précoce peut être faussement négatif et un dépistage de tous n'a pas d'intérêt." },
         { t: "Je prescris une antibioprophylaxie antituberculeuse à tous les résidents de l'aile", need: false, cat: "exces", why: "Le traitement d'une infection tuberculeuse latente se décide au cas par cas après le dépistage, dans le cadre de l'enquête du CLAT." }
       ],
@@ -454,10 +454,10 @@ window.MODULES.push({
       options: [
         { t: "Admission acceptée, en chambre individuelle, avec précautions contact prescrites et information de l'équipe.",
           cat: { loc: "ok", nat: "exces" },
-          fb: { loc: "C'est la conduite de la procédure v03, qui place les porteurs de BHRe en précautions contact.", nat: "Le HCSP 2026 recommande d'admettre les porteurs de BHRe en EHPAD sans condition (R47) et sans précautions contact (R52), avec des précautions standard rigoureuses. Les précautions contact ne sont plus indiquées." } },
+          fb: { loc: "C'est la conduite de la procédure v03, qui place les porteurs de BHRe en précautions contact.", nat: "Le HCSP 2026 recommande d'admettre les porteurs de BHRe en EHPAD sans condition liée au portage et sans précautions contact systématiques (R52), avec des précautions standard rigoureuses. Les précautions contact ne sont plus indiquées." } },
         { t: "Admission acceptée sans condition, en précautions standard rigoureuses, avec information de l'équipe et du médecin traitant.",
           cat: { loc: "ecart", nat: "ok" },
-          fb: { loc: "C'est la recommandation HCSP de juin 2026, plus récente que la procédure v03. Le projet de version 04 est en cours de validation : suivez la procédure en vigueur et signalez la divergence.", nat: "C'est la conduite HCSP 2026 (R47, R52) : le portage ne conditionne pas l'admission, et l'EHPAD est un lieu de vie où les précautions standard suffisent." } },
+          fb: { loc: "C'est la recommandation HCSP de juin 2026, plus récente que la procédure v03. Le projet de version 04 est en cours de validation : suivez la procédure en vigueur et signalez la divergence.", nat: "C'est la conduite HCSP 2026 (R52 pour les précautions en EHPAD) : le portage ne conditionne pas l'admission, et l'EHPAD est un lieu de vie où les précautions standard suffisent." } },
         { t: "Admission subordonnée à trois dépistages rectaux négatifs.",
           cat: "exces",
           fb: "Aucun référentiel ne conditionne l'admission à la négativation : le portage digestif peut durer des mois, ce qui revient à bloquer la sortie du patient." },
@@ -482,8 +482,8 @@ window.MODULES.push({
       q: "Quelle recommandation lui faites-vous ?",
       type: "choice",
       options: [
-        { t: "Choisir l'antibiotique le moins sélectionnant possible, en évitant si possible clindamycine, fluoroquinolones, céphalosporines et amoxicilline-acide clavulanique ; durée courte ; alerter l'équipe sur toute nouvelle diarrhée.", cat: "ok", fb: "Ces familles sont les plus associées au C. difficile. Les recommandations demandent de réduire leur prescription et, en cas de diarrhée sous antibiotique, d'arrêter ou de substituer l'antibiotique en cause par un antibiotique moins sélectionnant." },
-        { t: "Le placer en précautions contact C. difficile pendant toute la durée de l'antibiotique, même sans diarrhée.", cat: "exces", fb: "Les précautions contact C. difficile s'appliquent à un épisode de diarrhée et sont maintenues jusqu'à sa fin. Sans diarrhée, elles n'ont pas d'indication ; la vigilance de l'équipe et le choix de l'antibiotique suffisent." },
+        { t: "Choisir l'antibiotique le moins sélectionnant possible, en évitant si possible clindamycine, fluoroquinolones, céphalosporines et amoxicilline-acide clavulanique ; durée courte ; alerter l'équipe sur toute nouvelle diarrhée.", cat: "ok", fb: "Ces antibiotiques sont particulièrement associés au risque de C. difficile. En cas de nouvelle diarrhée, rechercher une récidive et instaurer les précautions spécifiques dès la suspicion. Réévaluer l'antibiothérapie et, si possible, arrêter ou substituer l'antibiotique en cause selon son indication clinique." },
+        { t: "Le placer en précautions contact C. difficile pendant toute la durée de l'antibiotique, même sans diarrhée.", cat: "exces", fb: "Les précautions complémentaires contact spécifiques sont instaurées dès la suspicion d'une infection à C. difficile et maintenues au minimum 48 h après les dernières diarrhées, avec levée sur prescription médicale selon le protocole applicable. Certains référentiels retiennent 72 h. Un antécédent guéri ne justifie pas leur remise en place systématique. Toute nouvelle diarrhée impose une réévaluation clinique." },
         { t: "Reprendre la clindamycine, qui avait bien marché lors d'une infection cutanée l'an dernier.", cat: "risque", fb: "La clindamycine fait partie des antibiotiques les plus à risque de C. difficile. Après un premier épisode, la récidive est fréquente : le choix de l'antibiotique est déterminant." }
       ],
       refs: ["cdiff2006", "cdge2025", "has2014atb"] },
@@ -499,7 +499,7 @@ window.MODULES.push({
         { t: "Report de la campagne de grippe à l'apparition des premiers cas dans l'EHPAD", need: false, cat: "risque", why: "La protection vaccinale demande environ deux semaines : il faut vacciner avant la circulation du virus." },
         { t: "Suspension des précautions gouttelettes chez un résident grippé dès lors qu'il était vacciné", need: false, cat: "risque", why: "La vaccination ne dispense pas des précautions gouttelettes chez un résident malade." }
       ],
-      fbOk: "La vaccination des résidents et des professionnels est un levier majeur de prévention des infections respiratoires en EHPAD. Le HCSP recommande la vaccination COVID-19 des résidents deux fois par an, et la couverture vaccinale fait partie des indicateurs à suivre.",
+      fbOk: "La vaccination des résidents et des professionnels est un levier majeur de prévention des infections respiratoires en EHPAD. Le calendrier vaccinal 2026 prévoit une vaccination COVID-19 à l'automne et une dose supplémentaire au printemps pour les résidents d'EHPAD, selon les intervalles recommandés. La vaccination antipneumococcique est recommandée à partir de 65 ans. La couverture vaccinale fait partie des indicateurs à suivre.",
       refs: ["hiver2023", "hcsp2023ira", "ira2012"] }
   ]
 });
