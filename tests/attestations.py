@@ -68,7 +68,10 @@ with sync_playwright() as pw:
             if risk:
                 for i,it in enumerate(d["items"]):
                     if not it["need"] and it.get("cat")=="risque": return good+[i]
-                if len(good)>1 and d.get("missCat","risque")=="risque": return good[1:]
+                if len(good)>1:
+                    for i in good:
+                        if d["items"][i].get("missCat", d.get("missCat","risque"))=="risque":
+                            return [j for j in good if j != i]
             else: return good
         if d["type"]=="order" and not risk: return d["accept"][0]
         raise ValueError(f"No requested answer {d['id']}")
@@ -165,6 +168,20 @@ with sync_playwright() as pw:
         check(f"{m['metier']} seul : périmètre indépendant", scopes()==[m["id"]])
         open_att(m["id"],"excellence")
         cancel()
+    # ASH: high score with a chemical safety error, through the visible UI and PDF.
+    fresh()
+    ash=next(m for m in mods if m["id"]=="m7")
+    cart=next(d for d in ash["decisions"] if d["id"]=="m7d5")
+    good=raw_for(cart)
+    bottle=next(i for i,it in enumerate(cart["items"]) if "bouteille d'eau minérale" in it["t"])
+    play_module(ash, overrides={cart["id"]:good+[bottle]})
+    check("ASH : 7/8 et erreur à risque au bilan du module", "7 décisions justes sur 8" in page.locator("h1").inner_text() and page.locator(".list .c-risque").count()==1)
+    page.locator("#att").click()
+    check("ASH 87,5 % avec transvasement : participation depuis la fin du module", page.locator(".sga-badge").inner_text()=="Palier : Participation")
+    print_att("module métier ASH", "Procédure Pôle MS v03", "Participation", pdf=True)
+    report()
+    open_att("m7","Participation")
+    cancel()
     # Full run with a critical omission in an occupation module.
     fresh()
     risk_m=mods[5]
