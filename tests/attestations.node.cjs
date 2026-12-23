@@ -138,6 +138,89 @@ const coreM=isolated.a.CORE.find(m=>m.decisions.some(d=>d.type==="choice"&&isola
 const coreD=coreM.decisions.find(d=>d.type==="choice"&&isolated.raw(d,"loc","risque")>=0);
 isolated.play(isolated.a.M,{[coreD.id]:isolated.raw(coreD,"loc","risque")});isolated.available();
 check("Risque du tronc commun : participation tronc/intégral, excellence métier",isolated.open("core").innerHTML.includes("Participation")&&isolated.open("full").innerHTML.includes("Participation")&&isolated.open("m6").innerHTML.includes("excellence"));
+
+for (const [ref, otherRef] of [["loc", "nat"], ["nat", "loc"]]) {
+  const t = session();
+  const ash = t.a.METIER.find(m => m.id === "m7");
+  const cart = ash.decisions.find(d => d.id === "m7d5");
+  const good = t.raw(cart);
+  const bottle = cart.items.findIndex(it => it.t.includes("bouteille d'eau minérale"));
+  const dilution = cart.items.findIndex(it => /concentration|centrale/.test(it.t));
+  assert.ok(bottle >= 0 && dilution >= 0, "Les deux distracteurs du chariot sont présents");
+  t.a.st.ref = ref;
+
+  for (const raw of [[...good, bottle], [...good.slice(1), bottle, dilution]]) {
+    assert.equal(t.a.evaluate(cart, raw).cat, "risque", "Le transvasement prime sur les écarts associés");
+  }
+  t.play(t.a.M, { [cart.id]: [...good, bottle] });
+  const c = t.a.tally(ash);
+  check(`ASH ${ref} : bouteille alimentaire, 7/8 (87,5 %) et un risque`, c.ok === 7 && c.risque === 1 && c.ecart === 0);
+  t.a.end(ash);
+  t.main.querySelector("#att").fire("click");
+  let dialog = t.dialogs.at(-1);
+  check(`ASH ${ref} : participation depuis la fin du module`, dialog.innerHTML.includes("Palier : Participation</div>"));
+  dialog.close();
+
+  t.available();
+  for (const [id, palier] of [["m7", "Participation"], ["full", "Participation"], ["core", "Réussite avec excellence"], ["m6", "Réussite avec excellence"], ["m8", "Réussite avec excellence"], ["m9", "Réussite avec excellence"]]) {
+    dialog = t.open(id);
+    check(`${ref} ${id} : ${palier} depuis le bilan`, dialog.innerHTML.includes(`Palier : ${palier}</div>`));
+    dialog.close();
+  }
+  t.a.bindRef(() => {});
+  t.main.querySelector(otherRef).fire("click");
+  check(`ASH ${ref} vers ${otherRef} : le veto subsiste`, t.a.st.answers[cart.id].cat === "risque" && t.a.tally(ash).risque === 1);
+  t.a.bindRef(() => {});
+  t.main.querySelector(ref).fire("click");
+
+  for (const [raw, palier] of [[good, "Réussite avec excellence"], [[...good, dilution], "Réussite"]]) {
+    t.a.end(ash);
+    t.main.querySelector("#rs").fire("click");
+    check(`ASH ${ref} rejoué : attestations ASH et intégrale verrouillées`, t.available().join() === "core,m6,m8,m9");
+    t.play([ash], { [cart.id]: raw });
+    t.available();
+    dialog = t.open("m7");
+    check(`ASH ${ref} après rejeu : ${palier}`, dialog.innerHTML.includes(`Palier : ${palier}</div>`));
+    dialog.close();
+  }
+}
+
+const ashChecks = session();
+const ashModule = ashChecks.a.METIER.find(m => m.id === "m7");
+const classifications = [
+  ["m7d1", [0, 1, 2, 4, 3, 5, 6], "ecart"],
+  ["m7d1", [0, 1, 2, 3, 4, 6, 5], "risque"],
+  ["m7d1", [1, 0, 2, 3, 4, 5, 6], "risque"],
+  ["m7d2", [1, 0, 2, 3, 4], "ok"],
+  ["m7d2", [0, 1, 2, 4, 3], "ecart"],
+  ["m7d2", [0, 2, 1, 3, 4], "risque"],
+  ["m7d2", [0, 1, 3, 2, 4], "risque"],
+  ["m7d3", 1, "risque"],
+  ["m7d3", 2, "risque"],
+  ["m7d4", [0, 1, 3], "ecart"],
+  ["m7d4", [0, 1, 2], "risque"],
+  ["m7d4", [0, 1, 3, 4], "risque"],
+  ["m7d4", [0, 1, 2, 3, 5], "risque"],
+  ["m7d5", [0, 1, 2], "ecart"],
+  ["m7d6", 1, "risque"],
+  ["m7d6", 2, "risque"],
+  ["m7d6", 3, "risque"],
+  ["m7d7", 0, { loc: "ok", nat: "exces" }],
+  ["m7d7", 1, { loc: "ecart", nat: "ok" }],
+  ["m7d7", 2, "risque"],
+  ["m7d7", 3, "exces"],
+  ["m7d8", 1, "risque"],
+  ["m7d8", 2, "exces"]
+];
+for (const ref of ["loc", "nat"]) {
+  ashChecks.a.st.ref = ref;
+  for (const [id, raw, expected] of classifications) {
+    const decision = ashModule.decisions.find(d => d.id === id);
+    const category = typeof expected === "string" ? expected : expected[ref];
+    assert.equal(ashChecks.a.evaluate(decision, raw).cat, category, `${id} / ${ref} : ${raw}`);
+  }
+  check(`ASH ${ref} : ${classifications.length} classifications de référence`, true);
+}
 const allRisk=session();
 let riskCases=0, omissionCases=0, classifiedOmissions=0;
 for(const m of allRisk.a.M) for(const d of m.decisions){
@@ -153,7 +236,7 @@ for(const m of allRisk.a.M) for(const d of m.decisions){
       const good=allRisk.raw(d,ref);
       for(const i of good){
         const cat=allRisk.a.evaluate(d,good.filter(k=>k!==i)).cat;
-        assert.equal(cat,d.missCat||"risque");omissionCases++;
+        assert.equal(cat,d.items[i].missCat||d.missCat||"risque");omissionCases++;
         if(cat==="risque")classifiedOmissions++;
       }
       for(let i=0;i<d.items.length;i++) if(!d.items[i].need&&d.items[i].cat==="risque"){

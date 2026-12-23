@@ -8,7 +8,11 @@ Object.assign(window.SOURCES, {
   locaux2017: { court: "CPias Occitanie, entretien des locaux 2017", titre: "CPias Occitanie et Nouvelle-Aquitaine. Entretien des locaux dans les établissements de santé et établissements médico-sociaux, 2017", url: "https://www.cpias-ile-de-france.fr/docprocom/ems/CPiasOccNA_Entretien_Locaux_2017.pdf" },
   cdge2025: { court: "CPias Grand Est, C. difficile 2025", titre: "CPias Grand Est. Fiche prévention des infections à Clostridioides difficile, 2025", url: "https://cpias-grand-est.fr/wp-content/files/2025/09/Fiche-prevention-CLOSTRIDUM-DIFFICILE-2025.pdf" },
   cdiff2006: { court: "CTINILS, avis C. difficile 2006", titre: "Ministère de la Santé, CTINILS. Avis relatif à la maîtrise de la diffusion des infections à Clostridium difficile, 2006", url: "https://www.cpias.fr/nosobase/recommandations/Ministere_Sante/2006_avis_clostridium.pdf" },
-  webi2026: { court: "CPias IdF, webinaire PS et PC 2026", titre: "CPias Île-de-France. Précautions standard, précautions complémentaires d'hygiène, webinaire du 20 janvier 2026", url: "https://www.cpias-ile-de-france.fr/formation/cpias/webi-pspc-200126.pdf" }
+  webi2026: { court: "CPias IdF, webinaire PS et PC 2026", titre: "CPias Île-de-France. Précautions standard, précautions complémentaires d'hygiène, webinaire du 20 janvier 2026", url: "https://www.cpias-ile-de-france.fr/formation/cpias/webi-pspc-200126.pdf" },
+  ansesContenants: { court: "Anses, contenants des produits ménagers", titre: "Anses. Produits ménagers : les laisser dans leur contenant d'origine !", url: "https://www.anses.fr/fr/actualite/produits-menagers-laisser-leur-contenant-dorigine" },
+  inrsContenants: { court: "INRS, ED 6075, p. 41", titre: "INRS. La restauration collective : prévention des risques liés aux produits d'entretien et au transvasement", url: "https://inrs.fr/dms/inrs/CataloguePapier/ED/TI-ED-6075/ed6075.pdf#page=43" },
+  resp2024: { court: "SF2H, précautions respiratoires 2024", titre: "SF2H. Recommandations pour la prévention de la transmission par voie respiratoire, 2024", url: "https://www.sf2h.net/publications/guide-de-prevention-de-la-transmission-par-voie-respiratoire.html" },
+  pcEsms2025: { court: "CPias Grand Est, précautions en ESMS 2025", titre: "CPias Grand Est. Précautions complémentaires en ESMS, version 4, 2025", url: "https://cpias-grand-est.fr/wp-content/files/2025/09/Tab_Precautions-complementaires-ESMS-2025.pdf" }
 });
 
 window.MODULES.push(
@@ -141,16 +145,21 @@ window.MODULES.push(
   pitch: "7 h, local ménage de l'aile des Glycines. Le bionettoyage protège tous les résidents, à condition de suivre le bon ordre, le bon produit et le bon temps de contact.",
   color: "pcp",
   retenir: [
-    "Du plus propre au plus sale et du haut vers le bas : la chambre avant la salle de bains, le sol en dernier ; le résident protégé en premier, les chambres en précautions complémentaires en dernier.",
-    "Le chariot reste dans le couloir ; déchets et linge sale sortent avant de commencer ; une lavette par passage, pliée en quatre, jamais retrempée.",
-    "Gants à usage unique et tablier changés entre chaque chambre, friction au retrait ; pas de gants de ménage réutilisables.",
-    "C. difficile : détergence, rinçage, puis eau de Javel à 0,5 % (1 litre à 2,6 % pour 4 litres d'eau froide), 10 minutes de contact, jamais mélangée avec un autre produit."
+    "Du plus propre au plus sale et du haut vers le bas : la chambre avant la salle de bains, le sol en dernier. Prioriser la chambre du résident protégé et suivre le circuit défini avec l'équipe d'hygiène.",
+    "Le chariot reste dans le couloir ; déchets et linge sale sortent avant de commencer ; une lavette par passage, pliée en quatre, jamais retrempée. Aucun produit d'entretien dans un contenant alimentaire.",
+    "Pour l'entretien courant, changer de gants adaptés et de tablier à usage unique entre les chambres et pratiquer l'hygiène des mains avant de les enfiler et après leur retrait.",
+    "C. difficile : détergence, rinçage, puis eau de Javel à environ 0,5 % de chlore actif selon le protocole (10 minutes de contact et rinçage des surfaces métalliques) ou détergent-désinfectant sporicide validé. Après le retrait des protections, laver les mains au savon, les sécher puis réaliser une friction hydro-alcoolique."
   ],
   decisions: [
     { id: "m7d1", titre: "L'ordre dans la chambre", role: "ASH",
       ctx: "Vous faites le bionettoyage quotidien de la chambre de M. Dupont, avant sa salle de bains.",
-      q: "Remettez les étapes dans l'ordre.",
-      type: "order", wrongCat: "risque",
+      q: "Remettez les étapes dans l'ordre prévu pour cette chambre.",
+      type: "order",
+      // Évacuation du sale avant l'essuyage et sol après les surfaces hautes.
+      riskPairs: [
+        [0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [0, 6],
+        [1, 6], [2, 6], [3, 6], [4, 6], [5, 6]
+      ],
       items: [
         "Évacuer les déchets et le linge sale",
         "Bandeau lumineux au-dessus du lit",
@@ -162,36 +171,38 @@ window.MODULES.push(
       ],
       accept: [[0, 1, 2, 3, 4, 5, 6]],
       fbOk: "Déchets et linge sortent d'abord. On nettoie ensuite du haut vers le bas et du plus propre au plus sale ; le sol se fait en dernier. La salle de bains vient après la chambre.",
-      fbKo: "L'ordre attendu : déchets et linge, bandeau lumineux, chevet et adaptable, fauteuil, lit, poignées de porte, puis sol. Une étape à contresens ramène la saleté sur une surface déjà propre.",
+      fbKo: "Dans cette chambre, l'ordre attendu est : déchets et linge, bandeau lumineux, chevet et adaptable, fauteuil, lit, poignées, puis sol. Évacuer le sale en cours d'essuyage ou faire le sol avant les surfaces expose à resalir les zones traitées.",
       refs: ["bion2022", "bion2025"] },
     { id: "m7d2", titre: "L'ordre de la tournée", role: "ASH",
-      ctx: "Ce matin, vous entretenez : le poste de soins, la chambre de Mme Girard (précautions protecteur), la chambre de M. Dupont (précautions standard), la chambre de M. Caron (contact C. difficile) et le local lave-bassin.",
+      ctx: "Ce matin, vous entretenez : le poste de soins, la chambre de Mme Girard (environnement protégé), la chambre de M. Dupont (précautions standard), la chambre de M. Caron (contact C. difficile) et le local lave-bassin. Vous organisez une seule tournée selon le circuit de cette aile.",
       q: "Dans quel ordre organisez-vous votre circuit ?",
-      type: "order", wrongCat: "risque",
-      items: ["Poste de soins", "Chambre de Mme Girard (protecteur)", "Chambre de M. Dupont (standard)", "Chambre de M. Caron (C. difficile)", "Local lave-bassin"],
+      type: "order",
+      // Priorité au résident protégé et séparation des étapes propres et à risque.
+      riskPairs: [[1, 2], [0, 3], [0, 4], [1, 3], [1, 4], [2, 3], [2, 4]],
+      items: ["Poste de soins", "Chambre de Mme Girard (environnement protégé)", "Chambre de M. Dupont (standard)", "Chambre de M. Caron (C. difficile)", "Local lave-bassin"],
       accept: [[0, 1, 2, 3, 4], [1, 0, 2, 3, 4]],
-      fbOk: "On commence par les locaux les moins à risque et par le résident protégé ; la chambre en précautions complémentaires et le local lave-bassin viennent en dernier.",
-      fbKo: "Le résident immunodéprimé et les zones propres passent d'abord, la chambre de M. Caron et le local lave-bassin en dernier. Sinon, le matériel transporte les spores vers les résidents les plus fragiles.",
+      fbOk: "Dans cette aile, on commence par le poste de soins et la chambre du résident protégé (dans l'un ou l'autre ordre), puis la chambre standard. On termine par la chambre C. difficile puis le local lave-bassin.",
+      fbKo: "Suivez le circuit de cette aile : poste de soins et chambre protégée avant la chambre standard, puis chambre C. difficile et local lave-bassin. Revenir d'une zone à risque vers une zone propre favorise la contamination croisée.",
       refs: ["proc", "bion2022", "bion2025"] },
     { id: "m7d3", titre: "Gants de ménage", role: "ASH",
       ctx: "Votre collègue de nuit vous laisse ses gants de ménage en caoutchouc, rincés, sur le chariot : « Ils servent pour toutes les chambres, c'est plus pratique. »",
       q: "Quelle protection portez-vous pour le bionettoyage des chambres ?",
       type: "choice",
       options: [
-        { t: "Des gants à usage unique, de préférence en nitrile à manchettes longues, et un tablier à usage unique, changés entre chaque chambre, avec une friction au retrait.", cat: "ok", fb: "Les EPI à usage unique se changent entre chaque chambre et local. Les gants de ménage réutilisables sont à proscrire : ils transportent les micro-organismes d'une chambre à l'autre et leur entretien n'est jamais garanti." },
+        { t: "Des gants à usage unique adaptés au produit et un tablier à usage unique, changés entre chaque chambre, avec une friction avant de les enfiler et après leur retrait.", cat: "ok", fb: "Choisissez des gants adaptés au risque chimique selon la fiche de données de sécurité. Changez les protections à usage unique entre les chambres. Des gants de ménage partagés et simplement rincés peuvent transférer des micro-organismes." },
         { t: "Les gants de ménage, rincés à l'eau entre deux chambres.", cat: "risque", fb: "Un rinçage à l'eau ne désinfecte pas. Les gants deviennent un relais de transmission entre toutes les chambres de la tournée." },
         { t: "Pas de gants : je me frictionne les mains après chaque chambre.", cat: "risque", fb: "Les gants protègent aussi l'agent des produits chimiques et des liquides biologiques. La friction se fait après leur retrait, pas à leur place." }
       ],
       refs: ["bion2022", "bion2025", "ps2017"] },
     { id: "m7d4", titre: "La lavette", role: "ASH",
-      ctx: "Vous essuyez les surfaces hautes de la chambre avec le détergent-désinfectant en pulvérisateur.",
+      ctx: "Le protocole de cette chambre prévoit un détergent-désinfectant en pulvérisateur, sans rinçage, pour les surfaces hautes.",
       q: "Quelles techniques sont correctes ? Cochez toutes les bonnes réponses.",
-      type: "multi", missCat: "risque",
+      type: "multi", missCat: "ecart",
       items: [
         { t: "Pulvériser le produit sur la lavette, pas sur la surface", need: true },
         { t: "Plier la lavette en quatre et changer de face au fur et à mesure", need: true },
         { t: "Essuyer en un seul passage, sans va-et-vient", need: true },
-        { t: "Laisser sécher pour respecter le temps de contact, sans rincer ni essuyer à sec", need: true },
+        { t: "Respecter le temps de contact indiqué, puis laisser sécher sans rincer ni essuyer à sec", need: true, missCat: "risque" },
         { t: "Retremper la même lavette dans le seau entre deux surfaces", need: false, cat: "risque", why: "La lavette sale contamine la solution du seau, puis toutes les surfaces suivantes. Une lavette par passage, éliminée dans le sac ou filet dédié." },
         { t: "Garder la même lavette pour les deux lits d'une chambre double", need: false, cat: "risque", why: "En chambre double, on change de lavette entre les deux zones résident." }
       ],
@@ -204,23 +215,23 @@ window.MODULES.push(
       items: [
         { t: "Le chariot reste dans le couloir, il n'entre pas dans la chambre", need: true },
         { t: "Une partie propre et une partie sale bien séparées", need: true },
-        { t: "Flacons identifiés et fermés, solution diluée renouvelée toutes les 24 heures", need: true },
+        { t: "Flacons adaptés, identifiés et fermés ; durée d'utilisation des solutions diluées conforme à la fiche technique et au protocole", need: true },
         { t: "Chariot et accessoires nettoyés chaque jour avant de retourner au local ménage", need: true },
-        { t: "Transvaser le détergent dans une bouteille d'eau minérale étiquetée", need: false, cat: "ecart", why: "Les emballages alimentaires sont proscrits : risque de confusion et d'ingestion, notamment par un résident désorienté." },
-        { t: "Modifier la dilution de la centrale pour un produit plus efficace", need: false, cat: "ecart", why: "Les réglages de la centrale de dilution ne se changent pas. Un produit trop concentré abîme les surfaces sans gagner en efficacité ; trop dilué, il ne désinfecte plus." }
+        { t: "Transvaser le détergent dans une bouteille d'eau minérale étiquetée", need: false, cat: "risque", why: "Même étiquetée, une bouteille d'eau peut être prise pour une boisson. Gardez le produit dans son contenant d'origine ou utilisez un contenant dédié, compatible et identifié, prévu par le protocole." },
+        { t: "Augmenter légèrement la concentration prévue pour améliorer le nettoyage", need: false, cat: "ecart", why: "Respectez la dilution du fabricant. Un surdosage peut augmenter l'exposition chimique et laisser des résidus. Signalez tout problème de réglage de la centrale sans la modifier vous-même." }
       ],
-      fbOk: "Chariot hors de la chambre, propre et sale séparés, produits identifiés et renouvelés, entretien quotidien du chariot : c'est la base d'un bionettoyage fiable.",
-      refs: ["bion2022", "bion2025"] },
+      fbOk: "Gardez le chariot hors de la chambre, séparez le propre du sale et entretenez-le chaque jour. Utilisez des flacons adaptés et identifiés, dans la durée d'utilisation prescrite après dilution.",
+      refs: ["bion2022", "bion2025", "ansesContenants", "inrsContenants"] },
     { id: "m7d6", titre: "La chambre de M. Caron", role: "ASH",
       resident: { nom: "M. Caron", age: 82, chambre: "G10", tag: "Précautions contact C. difficile" },
       ctx: "Vous faites l'entretien quotidien de la chambre de M. Caron, en précautions C. difficile. L'établissement utilise l'eau de Javel pour ce protocole.",
       q: "Comment procédez-vous ?",
       type: "choice",
       options: [
-        { t: "Nettoyage avec le détergent, rinçage, séchage, puis désinfection à l'eau de Javel à 0,5 % (1 litre de Javel à 2,6 % pour 4 litres d'eau froide), 10 minutes de contact, rinçage des surfaces en inox, avec des lavettes à usage unique.", cat: "ok", fb: "C'est la séquence de référence en trois temps. La Javel à 0,5 % agit sur les spores, à condition d'être appliquée sur une surface déjà nettoyée. Un détergent-désinfectant sporicide validé est une alternative si l'établissement l'a choisi." },
-        { t: "Le détergent-désinfectant habituel, comme pour les autres chambres.", cat: "risque", fb: "Le détergent-désinfectant habituel n'est pas sporicide. Les spores de C. difficile survivent des semaines sur les surfaces." },
-        { t: "Je mélange Javel et détergent dans le même seau pour gagner une étape.", cat: "risque", fb: "La Javel ne se mélange jamais avec un autre produit : le mélange inactive la Javel et peut dégager un gaz irritant. Elle s'applique après détergence et rinçage." },
-        { t: "Javel pure sur toutes les surfaces, sans rinçage préalable.", cat: "risque", fb: "La Javel pure abîme les surfaces et irrite les voies respiratoires. Sans nettoyage préalable, la matière organique l'inactive." }
+        { t: "Nettoyage avec le détergent, rinçage, séchage, puis désinfection à l'eau de Javel à environ 0,5 % de chlore actif (1 litre de Javel à 2,6 % pour 4 litres d'eau froide), 10 minutes de contact, puis rinçage des surfaces métalliques. J'utilise des lavettes à usage unique.", cat: "ok", fb: "Un sporicide s'applique selon le protocole retenu. Ici, on applique la Javel après nettoyage et rinçage. Après avoir retiré les protections, lavez vos mains au savon, séchez-les puis réalisez une friction hydro-alcoolique." },
+        { t: "Le détergent-désinfectant habituel, sans activité sporicide.", cat: "risque", fb: "Pour cette chambre, il faut une désinfection avec un produit actif sur les spores de C. difficile." },
+        { t: "Je mélange Javel et détergent dans le même seau pour gagner une étape.", cat: "risque", fb: "Appliquez la Javel seule, après détergence et rinçage. Mélangée à un autre produit, elle peut perdre en efficacité ou dégager des gaz dangereux selon le produit." },
+        { t: "Javel non diluée sur toutes les surfaces, sans nettoyage préalable.", cat: "risque", fb: "Cette pratique cumule une concentration excessive et l'absence de nettoyage. Les matières organiques réduisent l'action de la Javel et une concentration excessive peut exposer l'agent et dégrader les surfaces." }
       ],
       refs: ["proc", "locaux2017", "cdge2025", "cdiff2006"] },
     { id: "m7d7", titre: "La chambre de Mme Fontaine", role: "ASH", div: true,
@@ -231,10 +242,10 @@ window.MODULES.push(
       options: [
         { t: "Précautions contact : chambre faite en fin de circuit, lavettes à usage unique, déchets en sac jaune, matériel de ménage dédié.",
           cat: { loc: "ok", nat: "exces" },
-          fb: { loc: "C'est la conduite de la procédure v03, qui place les porteurs de BHRe en précautions contact.", nat: "Le HCSP (R52) recommande de ne pas mettre en place de précautions contact en EHPAD pour un porteur de BHRe. Passer en fin de circuit n'est pas une faute, mais sac jaune et matériel dédié ne sont plus indiqués : la mesure clé est un bionettoyage quotidien soigneux (R51)." } },
+          fb: { loc: "C'est la conduite de la procédure v03, qui place les porteurs de BHRe en précautions contact.", nat: "En EHPAD, le HCSP recommande un bionettoyage quotidien (R51) et l'absence de précautions contact du seul fait du portage (R52). Le portage seul ne justifie ni le sac jaune ni le matériel dédié." } },
         { t: "Bionettoyage quotidien soigneux de l'environnement proche et des sanitaires avec le détergent-désinfectant, lavettes changées, gants et tablier changés en sortant, friction ; filière de déchets habituelle.",
           cat: { loc: "ecart", nat: "ok" },
-          fb: { loc: "C'est la recommandation HCSP de juin 2026 (R51, R52), plus récente que la procédure v03. Un projet de mise à jour de la procédure est en cours : suivez la procédure en vigueur et signalez la divergence à l'IDEC.", nat: "C'est la conduite HCSP 2026 : pas de précautions contact, mais un bionettoyage quotidien, car les BHRe peuvent persister dans l'environnement, surtout autour des sanitaires." } },
+          fb: { loc: "Cette réponse suit le HCSP 2026 (R51, R52). Dans le référentiel procédure v03, appliquez la procédure en vigueur et signalez la divergence à l'IDEC.", nat: "Le HCSP recommande un bionettoyage quotidien de l'environnement du résident porteur (R51) et des précautions standard (R52). Le produit et le circuit suivent le protocole d'entretien et de tri de l'établissement." } },
         { t: "Un entretien de la chambre une fois par semaine suffit : elle n'est pas en précautions.",
           cat: "risque",
           fb: "Les BHRe persistent dans l'environnement : le HCSP demande un bionettoyage quotidien de l'environnement du résident porteur (R51), quelle que soit la conduite retenue pour les précautions." },
@@ -245,15 +256,15 @@ window.MODULES.push(
       refs: ["proc", "bhre2026", "bion2022"] },
     { id: "m7d8", titre: "Le plateau de Mme Petit", role: "ASH",
       resident: { nom: "Mme Petit", age: 90, chambre: "G14", tag: "Grippe confirmée, PCG" },
-      ctx: "Vous apportez le plateau-repas de Mme Petit, en précautions gouttelettes, puis vous reviendrez le débarrasser.",
+      ctx: "Vous apportez le plateau-repas de Mme Petit, en précautions respiratoires pour une grippe, puis vous reviendrez le débarrasser. Les deux passages sont brefs et aucun geste générant des aérosols n'est prévu.",
       q: "Comment procédez-vous ?",
       type: "choice",
       options: [
-        { t: "Friction, masque chirurgical mis avant d'entrer, je pose le plateau, je ressors, je retire le masque et je refais une friction ; la vaisselle suit le circuit normal.", cat: "ok", fb: "Le masque chirurgical se porte dès l'entrée dans une chambre en précautions gouttelettes, même pour un passage bref. La vaisselle ne nécessite pas de circuit particulier." },
-        { t: "Pas de masque : je ne fais que poser le plateau, je ne touche pas Mme Petit.", cat: "risque", fb: "Les gouttelettes atteignent toute personne proche du résident qui tousse, soin ou pas. Le masque protège aussi l'agent, qui pourrait ensuite contaminer d'autres résidents." },
-        { t: "Masque FFP2, surblouse et vaisselle jetable.", cat: "exces", fb: "Le FFP2 est réservé aux précautions Air et aux gestes à risque d'aérosols. La vaisselle suit le circuit normal." }
+        { t: "À chaque passage, friction et masque chirurgical avant l'entrée, puis hygiène des mains à la sortie et après retrait du masque. La vaisselle suit le circuit habituel.", cat: "ok", fb: "Le masque chirurgical est adapté à ces passages brefs. Les mêmes précautions s'appliquent au débarrassage du plateau. La vaisselle suit le circuit habituel." },
+        { t: "Pas de masque : je ne fais que poser le plateau, je ne touche pas Mme Petit.", cat: "risque", fb: "La grippe se transmet par voie respiratoire, même sans contact physique. Portez le masque dès l'entrée." },
+        { t: "Masque FFP2, surblouse et vaisselle jetable.", cat: "exces", fb: "Pour ces passages brefs, le masque chirurgical suffit. Un FFP2 peut être indiqué si l'évaluation du risque le justifie, par exemple lors d'un geste générant des aérosols. La vaisselle suit le circuit habituel." }
       ],
-      refs: ["proc", "resp2013", "hiver2023"] }
+      refs: ["proc", "resp2024", "pcEsms2025"] }
   ]
 }
 );

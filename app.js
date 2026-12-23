@@ -158,16 +158,18 @@
     }
     if (d.type === "multi") {
       const sel = new Set(raw);
-      const wrong = d.items.map((it, i) => (!it.need && sel.has(i) ? it.cat || "exces" : null)).filter(Boolean);
-      const miss = d.items.some((it, i) => it.need && !sel.has(i));
-      const cats = [...wrong];
-      if (miss) cats.push(d.missCat || "risque");
-      const cat = cats.length ? PRIO.find((p) => cats.includes(p)) : "ok";
+      const cats = d.items.map((it, i) => {
+        if (it.need && !sel.has(i)) return it.missCat || d.missCat || "risque";
+        if (!it.need && sel.has(i)) return it.cat || "exces";
+      });
+      const cat = PRIO.find((p) => cats.includes(p)) || "ok";
       return { cat, fb: d.fbOk };
     }
     if (d.type === "order") {
       const ok = d.accept.some((a) => a.every((v, i) => v === raw[i]));
-      return { cat: ok ? "ok" : d.wrongCat || "ecart", fb: ok ? d.fbOk : d.fbKo };
+      if (ok) return { cat: "ok", fb: d.fbOk };
+      const risk = d.riskPairs?.some(([before, after]) => raw.indexOf(before) > raw.indexOf(after));
+      return { cat: risk ? "risque" : d.wrongCat || "ecart", fb: d.fbKo };
     }
   }
 
@@ -240,7 +242,10 @@
         let cls = "", why = "";
         if (ans) {
           if (it.need && sel.has(i)) cls = "is-ok";
-          else if (it.need) { cls = "is-miss"; why = `<span class="why">Élément attendu, non coché.</span>`; }
+          else if (it.need) {
+            cls = "is-miss";
+            why = `<span class="why">${it.missCat ? chip(it.missCat) + " " : ""}Élément attendu, non coché.</span>`;
+          }
           else if (sel.has(i)) { cls = "is-bad"; why = `<span class="why">${chip(it.cat || "exces")} ${esc(it.why || "")}</span>`; }
           else why = `<span class="why">Bien écarté. ${esc(it.why || "")}</span>`;
         }

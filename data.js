@@ -22,7 +22,7 @@ window.SOURCES = {
 
 window.CATS = {
   ok: { label: "Décision juste", short: "Juste" },
-  risque: { label: "Risque de transmission", short: "Risque" },
+  risque: { label: "Erreur à risque", short: "Risque" },
   exces: { label: "Mesure excessive", short: "Excès" },
   ecart: { label: "Écart d'organisation", short: "Écart" }
 };
